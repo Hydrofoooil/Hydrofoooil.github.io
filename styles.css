@@ -354,133 +354,53 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   [data-hero="academic"] .hero-avatar { width: clamp(96px, 28vw, 112px); padding: 4px; }
 }
 
-/* Photo hero: background-333 on a fixed-width stage with the portrait on the left;
-   names with the links beside them (wrapping beside, never below, on desktop),
-   then the biography, share the right column. Scoped to
-   <html data-hero="photo">. Wide screens overlay the text on the radially washed photo
-   (the photo stays one viewport tall so the portrait never drifts under the text);
-   narrow or portrait screens stack everything below the photo. */
+/* Photo hero: cropped panoramic banner at the top, name and links on one row below it,
+   full-width biography underneath, followed by the profile sections. Scoped to
+   <html data-hero="photo">. */
 .hero-backdrop, .hero-photo-cue { display: none; }
-/* The photo is a rounded card (at most 1200px wide) centred in the window both ways: the first
-   screen is one window tall and the card fits inside it with an even gap all round
-   (--card-gap, 16-32px, scaling with the window), crisp edges with a hairline outline.
-   The card grows with the text, so the text never runs past its bottom edge. On short windows
-   assets/photo-card-fit.js shrinks the text (--text-fit, down to 80%) until the card fits;
-   a card still taller than the window starts one gap below the top. */
-[data-hero="photo"] { --stage-w: 1200px; --card-gap: clamp(16px, 2.5vmin, 32px); }
 [data-hero="photo"] .hero {
-  --hero-text-shift: 32px; /* about three characters of the 17px biography text */
-  /* Inner margins: above and below the text, and right of it (room for the text shift plus 16px). */
-  --card-pad: clamp(32px, 5.5svh, 56px);
-  --text-inset: max(clamp(24px, 4vw, 64px), var(--hero-text-shift) + 16px);
-  /* Preferred card height: the window less the gap above and below, capped at the photo's own
-     3:2 height so tall windows never enlarge the photo (the card then floats mid-window). */
-  --card-w: min(100vw - 2 * var(--card-gap), var(--stage-w));
-  --card-h: min(max(100svh - 2 * var(--card-gap), 520px), var(--card-w) * 1.04 / 1.5);
-  /* Rows: flexible gap, card padding, names, biography, card padding, flexible gap. The two
-     flexible rows share the window's leftover height equally, which centres the card; the card
-     covers the four middle rows. An empty ::before spanning those rows gives the card its
-     min-height; when that exceeds the text, the extra is shared equally by the two auto rows;
-     the names sit at the bottom of theirs and the biography at the top of its own, so the text
-     stays centred in the card. */
-  display: grid;
-  grid-template-columns: minmax(0, 49fr) minmax(0, 51fr) var(--text-inset);
-  /* The padding rows absorb the names' 10px and the biography's 16px downward nudges, so the
-     text block sits centred in the card; with the scroll cue shown, the bottom row also holds
-     the cue (see below). */
-  --card-pad-bottom: calc(var(--card-pad) + 16px);
-  grid-template-rows: minmax(0, 1fr) calc(var(--card-pad) - 10px) auto auto var(--card-pad-bottom) minmax(0, 1fr);
+  display: block;
   height: auto;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: var(--card-gap) max(var(--card-gap), (100% - var(--stage-w)) / 2);
-  overflow: visible; /* let the card's shadow spill into the page below */
+  min-height: 0;
+  padding: clamp(16px, 2.8vw, 32px) 0 0;
+  overflow: visible;
 }
-[data-hero="photo"] .hero::before {
-  content: "";
-  grid-row: 2 / 6;
-  grid-column: 1 / -1;
-  min-height: var(--card-h);
-}
-/* Absolutely positioned in its grid area (rows 2-5), so the card has a definite size for the
-   photo's container units. */
 [data-hero="photo"] .hero-backdrop {
   display: block;
-  grid-row: 2 / 6;
-  grid-column: 1 / -1;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  container-type: size; /* the photo sizes itself from the card via cqw/cqh */
+  position: relative;
+  width: min(100% - 64px, 896px);
+  aspect-ratio: 2.85 / 1;
+  max-height: 320px;
+  min-height: 190px;
+  margin-inline: auto;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 14px;
   background: #fafbf8;
-  /* Hairline outline plus a soft shadow cast slightly downward, as if lit from above. */
   box-shadow:
     0 0 0 1px rgb(37 53 43 / .1),
-    0 3px 8px rgb(37 53 43 / .1),
-    0 20px 48px -12px rgb(37 53 43 / .3);
+    0 3px 8px rgb(37 53 43 / .08),
+    0 16px 36px -14px rgb(37 53 43 / .24);
 }
 [data-hero="photo"] .hero-backdrop-photo {
-  /* Where the portrait lands: the 3:2 photo covers the card widened by --shift and is pulled
-     left by --offset-x; the person is centred near (26%, 62%) of the photo. The photo covers
-     the card's height only up to 1.15x the preferred card height: when long text makes the card
-     taller still, the photo keeps its size (the person never grows into the text) and its bottom
-     fades into the card. */
-  --bd-w: 100cqw;
-  --bd-h: min(100cqh, var(--card-h) * 1.15);
-  --shift: calc(100cqw * .04);
-  --bp-y: .4;
-  --img-w: max(var(--bd-w) + var(--shift), var(--bd-h) * 1.5);
-  --img-h: calc(var(--img-w) / 1.5);
-  --offset-x: var(--shift);
-  --photo-y: min(0px, (100cqh - var(--img-h)) * var(--bp-y));
-  --photo-bottom: calc(var(--img-h) + var(--photo-y));
-  --photo-fade: clamp(0px, (100cqh - var(--photo-bottom)) * 3, 140px);
-  --focus-x: calc(var(--img-w) * .26 - var(--offset-x));
-  --focus-y: calc(var(--img-h) * .62 + var(--photo-y));
   position: absolute;
   inset: 0;
-  background: url("assets/background-333.webp") no-repeat;
-  background-size: var(--img-w) auto;
-  background-position: calc(-1 * var(--offset-x)) var(--photo-y);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--photo-bottom) - var(--photo-fade)), transparent var(--photo-bottom));
-  mask-image: linear-gradient(to bottom, #000 calc(var(--photo-bottom) - var(--photo-fade)), transparent var(--photo-bottom));
-}
-/* Radial wash: clear around the portrait, increasingly opaque with distance from it.
-   Left of the portrait it runs at 40% of the original right-side strength (.44 of the current one); the mask ramps to full over half a figure width. */
-[data-hero="photo"] .hero-backdrop-photo::after {
-  --wash-mask: linear-gradient(90deg, rgb(0 0 0 / .44) var(--focus-x), #000 calc(var(--focus-x) + var(--img-w) * .14));
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(calc(var(--img-w) * .27) calc(var(--img-h) * .63) at var(--focus-x) var(--focus-y),
-      transparent 0 42%, #fafbf873 62%, #fafbf8ac 85%, #fafbf8cc 100%),
-    /* A second ellipse twice the size fades the far background further. */
-    radial-gradient(calc(var(--img-w) * .54) calc(var(--img-h) * 1.26) at var(--focus-x) var(--focus-y),
-      transparent 0 45%, #fafbf847 75%, #fafbf880 100%);
-  -webkit-mask-image: var(--wash-mask);
-  mask-image: var(--wash-mask);
+  /* Trim ~3% off the extreme left edge (stray passerby sleeve) while keeping full headroom,
+     curved roofs, lawn, and the blue flower border along the bottom. */
+  background: url("assets/background-333.webp") no-repeat 100% 52% / 104% auto;
 }
 [data-hero="photo"] .site-header {
-  grid-column: 2;
-  grid-row: 3;
-  zoom: var(--text-fit, 1);
-  position: relative;
+  position: static;
   inset: auto;
-  top: 10px; /* nudged down without moving the biography */
-  left: var(--hero-text-shift);
-  align-self: end;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  column-gap: clamp(20px, 2.6vw, 44px);
-  max-width: 640px;
-  padding: 0;
+  gap: 20px 32px;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 32px 32px 0;
   pointer-events: auto;
 }
-[data-hero="photo"] .identity { position: static; inset: auto; }
+[data-hero="photo"] .identity { position: static; inset: auto; text-shadow: none; }
 [data-hero="photo"] .name-en,
 [data-hero="photo"] .name-zh { position: static; width: auto; max-width: none; }
 [data-hero="photo"] .name-en { font-size: 40px; }
@@ -491,79 +411,38 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   width: auto;
   max-width: none;
   margin-top: 0;
-  align-items: flex-start;
+  align-items: flex-end;
 }
-/* The buttons always sit beside the name (own grid column); a row that runs out of room wraps in place. */
-[data-hero="photo"] .social-row { justify-content: flex-start; }
+[data-hero="photo"] .social-row { justify-content: flex-end; }
 [data-hero="photo"] .social-arrow { display: none; }
-/* Nudged down without re-centring the column, so the name and links stay put. */
-[data-hero="photo"] .hero > .biography { grid-column: 2; grid-row: 4; align-self: start; zoom: var(--text-fit, 1); position: relative; top: 16px; left: var(--hero-text-shift); max-width: 640px; margin-top: 32px; }
-/* Darker than the page body text so it keeps >= 5:1 contrast over the lightly washed photo. */
-[data-hero="photo"] .biography p { margin-bottom: 20px; color: #2b362f; font-size: 17px; line-height: 1.85; }
+[data-hero="photo"] .hero > .biography {
+  max-width: 960px;
+  margin: 28px auto 0;
+  padding-inline: 32px;
+}
+[data-hero="photo"] .biography p { margin-bottom: 20px; color: #566059; font-size: 16px; line-height: 1.9; }
 [data-hero="photo"] .biography p:last-child { margin-bottom: 0; }
-/* The scroll cue sits inside the card, centred at its bottom (--cue-bottom above the card's
-   edge). Its row grows to hold it: the biography's 16px nudge, 20px clear space, the 48px cue
-   and the space below it. Hidden on windows under 760px tall, where the room is better spent
-   on the text. */
-[data-hero="photo"] .hero-photo-cue {
-  grid-row: 5;
-  grid-column: 1 / -1;
-  justify-self: center;
-  align-self: end;
-  position: relative;
-  left: auto;
-  bottom: auto;
-  margin-bottom: var(--cue-bottom);
-  transform: none;
-}
-@media (min-height: 760px) {
-  [data-hero="photo"] .hero {
-    --cue-bottom: clamp(20px, 3.5svh, 36px);
-    --card-pad-bottom: calc(16px + 20px + 48px + var(--cue-bottom));
-  }
-  [data-hero="photo"] .hero-photo-cue { display: grid; }
-}
 [data-hero="photo"] .second-page { min-height: 0; }
-[data-hero="photo"] .profile-shell { padding-top: clamp(32px, 4vw, 56px); }
+[data-hero="photo"] .profile-shell { padding-top: clamp(32px, 4vw, 48px); }
 [data-hero="photo"] .profile-sections { margin-top: 0; }
-[data-hero="photo"] .profile-sections > .profile-section:first-child { border-top: 0; }
 /* Section headings in Georgia (system font on macOS/Windows), matching the name above. */
 [data-hero="photo"] .profile-section h2 { font-family: Georgia, "Noto Serif", serif; letter-spacing: 0; }
-@media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  [data-hero="photo"] .hero { --hero-text-shift: 0px; display: block; min-height: 0; padding: 0; }
-  [data-hero="photo"] .hero::before { content: none; }
-  [data-hero="photo"] .hero-backdrop {
-    position: relative;
-    inset: auto;
-    z-index: auto;
-    width: min(100% - 2 * var(--card-gap), var(--stage-w));
-    height: min(64svh, 120vw);
-    margin: var(--card-gap) auto 0;
-  }
-  /* Stacked: the photo is just covered (no shift) and placed at 4% so the person sits centred. */
-  [data-hero="photo"] .hero-backdrop-photo { --bd-h: 100cqh; --shift: 0px; --offset-x: calc((var(--img-w) - var(--bd-w)) * .04); }
-  [data-hero="photo"] .site-header,
-  [data-hero="photo"] .hero > .biography { zoom: 1; max-width: 960px; margin-inline: auto; padding-inline: 32px; }
-  [data-hero="photo"] .site-header { top: 0; padding-top: 20px; }
-  [data-hero="photo"] .hero > .biography { top: 0; margin-top: 0; padding-top: 28px; }
-  [data-hero="photo"] .hero-photo-cue { display: none; }
-  [data-hero="photo"] .profile-shell { padding-top: 40px; }
-  [data-hero="photo"] .biography p { margin-bottom: 22px; color: #566059; font-size: 16px; line-height: 1.9; }
-}
 @media (max-width: 760px) {
-  [data-hero="photo"] .site-header,
-  [data-hero="photo"] .hero > .biography { padding-inline: 24px; }
+  [data-hero="photo"] .hero-backdrop { width: calc(100% - 48px); aspect-ratio: 2.2 / 1; min-height: 168px; border-radius: 12px; }
+  [data-hero="photo"] .hero-backdrop-photo { background-size: cover; background-position: 28% 48%; }
+  [data-hero="photo"] .site-header { padding: 24px 24px 0; }
+  [data-hero="photo"] .hero > .biography { margin-top: 24px; padding-inline: 24px; }
   [data-hero="photo"] .biography p { font-size: 15px; line-height: 1.85; }
-}
-@media (max-width: 1199px) {
-  [data-hero="photo"] .name-en { font-size: clamp(34px, 3.5vw, 40px); }
-  [data-hero="photo"] .name-zh { font-size: clamp(25px, 2.6vw, 30px); letter-spacing: 6px; }
+  [data-hero="photo"] .name-en { font-size: clamp(30px, 5vw, 36px); }
+  [data-hero="photo"] .name-zh { font-size: clamp(22px, 3.6vw, 26px); letter-spacing: 5px; }
   [data-hero="photo"] .social-links { --link-gap: 8px; font-size: 13px; }
-  [data-hero="photo"] .social-link { gap: .45em; padding: .7em .8em; min-height: 40px; }
+  [data-hero="photo"] .social-link { gap: .45em; padding: .65em .75em; min-height: 38px; }
 }
 @media (max-width: 600px) {
+  [data-hero="photo"] .hero-backdrop { aspect-ratio: 16 / 9; }
   [data-hero="photo"] .site-header { display: block; }
   [data-hero="photo"] .name-en { font-size: min(36px, 10vw); }
   [data-hero="photo"] .name-zh { font-size: 24px; letter-spacing: 6px; }
-  [data-hero="photo"] .social-links { margin-top: 20px; }
+  [data-hero="photo"] .social-links { margin-top: 18px; align-items: flex-start; }
+  [data-hero="photo"] .social-row { justify-content: flex-start; }
 }

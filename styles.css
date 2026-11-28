@@ -135,25 +135,22 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 .publication-preview:focus-visible { outline: 2px solid #354c3d; outline-offset: 4px; }
 .publication-details { min-width: 0; grid-column: 1; grid-row: 1; }
 .publication > .publication-preview { grid-column: 2; grid-row: 1; }
-.publication h3 { margin: 0 0 10px; font-size: 19px; font-weight: 600; line-height: 1.5; text-wrap: pretty; }
+.publication h3 { display: flow-root; margin: 0 0 10px; font-size: 19px; font-weight: 600; line-height: 1.5; }
 @keyframes publication-pan {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-.publication-title { color: #354c3d; text-decoration: none; margin-right: 10px; }
+.publication-title { color: #354c3d; text-decoration: none; }
 .publication-title:hover, .publication-title:focus-visible { text-decoration: underline; text-decoration-color: #a3b4a3; text-underline-offset: .2em; }
-.publication-links { display: inline; font-size: 13px; font-weight: 600; vertical-align: 1px; }
-.publication-links a { white-space: nowrap; margin-right: 10px; }
-.publication-links a:last-child { margin-right: 0; }
-.publication-byline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 16px; margin: 0 0 10px; }
+.publication-links { float: right; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 14px; margin-left: 16px; padding-top: 5px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.publication-links a { white-space: nowrap; }
 .publication-authors, .publication-summary { margin: 0 0 10px; color: #566059; font-size: 14px; line-height: 1.8; }
-.publication-byline .publication-authors { margin: 0; }
-.publication-summary:last-child { margin-bottom: 0; }
+.publication-summary { display: flow-root; margin-bottom: 0; }
 .publication-authors { font-family: "TM Termes", "Times New Roman", Times, serif; }
 .publication-corresponding-author { white-space: nowrap; }
 .author-mark { position: relative; top: -.5em; margin-left: .08em; font-size: .72em; line-height: 0; vertical-align: baseline; }
 .publication-authors strong { color: #354c3d; font-weight: 600; }
-.publication-year { margin-left: auto; white-space: nowrap; color: #78847b; font-size: 13px; font-variant-numeric: tabular-nums; }
+.publication-year { float: right; margin-left: 16px; padding-top: 1px; white-space: nowrap; color: #78847b; font-size: 13px; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .honors-list { display: grid; gap: 0; margin: 20px 0 0; padding: 0; list-style: none; }
 .honors-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 20px; padding: 10px 0 10px 20px; color: #566059; font-size: 15px; line-height: 1.6; }
 .honors-list li::before { content: ""; position: absolute; left: 1px; top: 20px; width: 4px; height: 4px; border-radius: 50%; background: #81947c; }
@@ -167,9 +164,10 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   .profile-section-empty { min-height: 84px; }
   .publication { display: flow-root; }
   .publication > .publication-preview { float: right; width: 160px; margin: 0 0 12px 22px; }
-  .publication-byline { display: block; }
-  .publication-byline .publication-authors { display: inline; }
-  .publication-year { margin-left: 8px; }
+  .publication h3 { display: block; }
+  .publication-links { float: none; display: flex; justify-content: flex-start; margin: 6px 0 0; padding-top: 0; }
+  .publication-summary { display: block; clear: both; }
+  .publication-summary::after { content: ""; display: block; clear: both; }
   .research-experience-entry { gap: 20px; }
   .publication h3 { font-size: 17px; }
   .honors-list li { font-size: 14px; }

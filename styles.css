@@ -80,6 +80,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   text-wrap: pretty;
 }
 .biography .bio-lead { margin-bottom: 22px; }
+.biography p.bio-callout, [data-hero="photo"] .biography p.bio-callout { color: #9e2a2b; }
 .biography strong { color: #354c3d; font-weight: 400; }
 .profile-reference { color: #354c3d; font-weight: 600; text-decoration-color: #a3b4a3; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .biography .profile-reference { font-weight: 400; }

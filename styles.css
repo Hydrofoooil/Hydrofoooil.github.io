@@ -5,10 +5,10 @@
   background: #fafbf8;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #354c3d #fafbf8; }
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: #294032 #fafbf8; }
 html::-webkit-scrollbar { width: 8px; }
 html::-webkit-scrollbar-track { background: #fafbf8; }
-html::-webkit-scrollbar-thumb { background: #354c3d; border: 2px solid #fafbf8; border-radius: 8px; }
+html::-webkit-scrollbar-thumb { background: #294032; border: 2px solid #fafbf8; border-radius: 8px; }
 body {
   margin: 0;
   min-height: 100vh;
@@ -74,20 +74,20 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 .biography, .profile-section { scroll-margin-top: 56px; }
 .biography p {
   margin: 0 0 22px;
-  color: #566059;
+  color: #3f4a43;
   font-size: 16px;
   line-height: 1.9;
   text-wrap: pretty;
 }
 .biography .bio-lead { margin-bottom: 22px; }
 .biography p.bio-callout, [data-hero="photo"] .biography p.bio-callout { color: #9e2a2b; }
-.biography strong { color: #354c3d; font-weight: 400; }
-.profile-reference { color: #354c3d; font-weight: 600; text-decoration-color: #a3b4a3; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.biography strong { color: #294032; font-weight: 400; }
+.profile-reference { color: #294032; font-weight: 600; text-decoration-color: #a3b4a3; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .biography .profile-reference { font-weight: 400; }
 .profile-reference:hover, .profile-reference:focus-visible { color: #1f3828; text-decoration-color: currentColor; }
 .link-favicon { display: inline-block; width: 1em; height: 1em; margin-right: .35em; object-fit: contain; vertical-align: -.12em; border-radius: 2px; }
 .bio-entity, .icon-lead { white-space: nowrap; }
-.research-topic { color: #354c3d; box-shadow: inset 0 -.4em #e6ece1; }
+.research-topic { color: #294032; box-shadow: inset 0 -.4em #e6ece1; }
 .profile-sections { margin-top: 42px; }
 .profile-section { border-top: 1px solid #25352b26; padding-block: 24px; }
 .profile-section-empty { min-height: 90px; }
@@ -102,20 +102,20 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 }
 .publication { display: grid; grid-template-columns: minmax(0, 1fr) 168px; align-items: center; gap: clamp(24px, 4.5vw, 40px); margin-top: 24px; }
 .research-experience-entry { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: 24px; margin-top: 24px; }
-.experience-icon { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; background: #e6ece1; color: #354c3d; font-family: "TM Garamond", Georgia, serif; font-size: 50px; line-height: 1; }
+.experience-icon { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; background: #e6ece1; color: #294032; font-family: "TM Garamond", Georgia, serif; font-size: 50px; line-height: 1; }
 .experience-icon-brand { background: #fff; }
 .experience-brand-logo { display: block; width: 80%; height: auto; }
 .experience-details { min-width: 0; }
 .research-experience-entry h3 { margin: 0 0 3px; font-size: 18px; font-weight: 600; line-height: 1.4; }
-.research-experience-entry h3 a { color: #354c3d; text-decoration: none; }
+.research-experience-entry h3 a { color: #294032; text-decoration: none; }
 .research-experience-entry h3 a:hover, .research-experience-entry h3 a:focus-visible { text-decoration: underline; text-decoration-color: #a3b4a3; text-underline-offset: .2em; }
-.experience-institution { margin: 0 0 3px; color: #78847b; font-size: 14px; line-height: 1.5; }
+.experience-institution { margin: 0 0 3px; color: #636f67; font-size: 14px; line-height: 1.5; }
 .experience-institution { font-weight: 400; }
 .experience-separator { margin-inline: 4px; }
-.experience-description { margin: 6px 0 0; color: #566059; font-size: 14px; line-height: 1.6; }
+.experience-description { margin: 6px 0 0; color: #3f4a43; font-size: 14px; line-height: 1.6; }
 .experience-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
-.experience-role { margin: 0; color: #566059; font-size: 14px; line-height: 1.5; }
-.experience-date { margin-left: auto; white-space: nowrap; color: #78847b; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.experience-role { margin: 0; color: #3f4a43; font-size: 14px; line-height: 1.5; }
+.experience-date { margin-left: auto; white-space: nowrap; color: #636f67; font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .publication-preview { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 8px; background: #e6ece1; }
 /* Based on UI Layouts Realistic, with stronger depth: https://tools.ui-layouts.com/shadows */
 .publication-preview {
@@ -133,7 +133,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 .publication-video-label-human { top: 8px; }
 .publication-video-label-robot { top: calc(50% + 8px); }
 .publication-preview:hover .publication-filmstrip, .publication-preview:focus-visible .publication-filmstrip { animation-play-state: paused; }
-.publication-preview:focus-visible { outline: 2px solid #354c3d; outline-offset: 4px; }
+.publication-preview:focus-visible { outline: 2px solid #294032; outline-offset: 4px; }
 .publication-details { min-width: 0; grid-column: 1; grid-row: 1; }
 .publication > .publication-preview { grid-column: 2; grid-row: 1; }
 .publication h3 { display: flow-root; margin: 0 0 10px; font-size: 17px; font-weight: 600; line-height: 1.5; text-align: justify; text-align-last: left; }
@@ -141,22 +141,22 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
-.publication-title { color: #354c3d; text-decoration: none; }
+.publication-title { color: #294032; text-decoration: none; }
 .publication-title:hover, .publication-title:focus-visible { text-decoration: underline; text-decoration-color: #a3b4a3; text-underline-offset: .2em; }
 .publication-links { float: right; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 14px; margin-left: 14px; padding-top: 3px; font-size: 13px; font-weight: 600; line-height: 1.5; }
 .publication-links a { white-space: nowrap; }
-.publication-authors, .publication-summary { margin: 0 0 10px; color: #566059; font-size: 14px; line-height: 1.8; }
+.publication-authors, .publication-summary { margin: 0 0 10px; color: #3f4a43; font-size: 14px; line-height: 1.8; }
 .publication-summary { display: flow-root; margin-bottom: 0; text-align: justify; text-align-last: left; }
 .publication-authors { font-family: "TM Termes", "Times New Roman", Times, serif; }
 .publication-corresponding-author { white-space: nowrap; }
 .author-mark { position: relative; top: -.5em; margin-left: .08em; font-size: .72em; line-height: 0; vertical-align: baseline; }
-.publication-authors strong { color: #354c3d; font-weight: 600; }
-.publication-year { float: right; margin-left: 16px; padding-top: 1px; white-space: nowrap; color: #78847b; font-size: 13px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.publication-authors strong { color: #294032; font-weight: 600; }
+.publication-year { float: right; margin-left: 16px; padding-top: 1px; white-space: nowrap; color: #636f67; font-size: 13px; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .honors-list { display: grid; gap: 0; margin: 20px 0 0; padding: 0; list-style: none; }
-.honors-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 20px; padding: 10px 0 10px 20px; color: #566059; font-size: 15px; line-height: 1.6; }
+.honors-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 20px; padding: 10px 0 10px 20px; color: #3f4a43; font-size: 15px; line-height: 1.6; }
 .honors-list li::before { content: ""; position: absolute; left: 1px; top: 20px; width: 4px; height: 4px; border-radius: 50%; background: #81947c; }
 .honor-title { min-width: 0; }
-.honor-date { justify-self: end; white-space: nowrap; color: #78847b; font-size: .9em; font-variant-numeric: tabular-nums; }
+.honor-date { justify-self: end; white-space: nowrap; color: #636f67; font-size: .9em; font-variant-numeric: tabular-nums; }
 @media (max-width: 760px) {
   .profile-shell { padding: 48px 24px 64px; }
   .biography p { font-size: 15px; line-height: 1.85; }
@@ -284,9 +284,9 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 
 .scene-scrollbar { position: fixed; z-index: 4; top: 12px; bottom: 12px; right: 2px; width: 16px; touch-action: none; cursor: pointer; border-radius: 10px; }
 .scene-scrollbar::before { content: ""; position: absolute; inset: 0 6px; border-radius: 8px; background: #25352b1f; }
-.scene-scrollbar-thumb { position: absolute; top: 0; left: 5px; width: 6px; border-radius: 8px; background: #354c3de6; }
+.scene-scrollbar-thumb { position: absolute; top: 0; left: 5px; width: 6px; border-radius: 8px; background: #294032e6; }
 .scene-scrollbar:hover .scene-scrollbar-thumb, .scene-scrollbar:focus-visible .scene-scrollbar-thumb { background: #25352b; }
-.scene-scrollbar:focus-visible { outline: 2px solid #354c3d; outline-offset: 1px; }
+.scene-scrollbar:focus-visible { outline: 2px solid #294032; outline-offset: 1px; }
 
 /* Academic hero (default): names and links on the left, framed portrait on the right.
    Scoped to <html data-hero="academic"> so the parked fog hero (data-hero="fog")
@@ -429,7 +429,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   margin: 28px auto 0;
   padding-inline: 32px;
 }
-[data-hero="photo"] .biography p { margin-bottom: 20px; color: #566059; font-size: 16px; line-height: 1.9; }
+[data-hero="photo"] .biography p { margin-bottom: 20px; color: #3f4a43; font-size: 16px; line-height: 1.9; }
 [data-hero="photo"] .biography p:last-child { margin-bottom: 0; }
 [data-hero="photo"] .second-page { min-height: 0; }
 [data-hero="photo"] .profile-shell { padding-top: clamp(32px, 4vw, 48px); }

@@ -66,7 +66,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 .has-hero-scene .profile-shell { transform: translate3d(0, var(--profile-y, 100vh), 0); pointer-events: auto; will-change: transform; }
 .living-ink-mask { -webkit-mask-image: none !important; mask-image: none !important; opacity: 0; pointer-events: none; }
 .profile-shell {
-  max-width: 960px;
+  max-width: 840px;
   margin-inline: auto;
   padding: clamp(64px, 6.5vw, 96px) 32px 88px;
 }
@@ -100,13 +100,13 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   font-weight: 700;
   letter-spacing: -.015em;
 }
-.publication { display: grid; grid-template-columns: minmax(0, 1fr) 180px; align-items: center; gap: clamp(28px, 7vw, 68px); margin-top: 24px; }
+.publication { display: grid; grid-template-columns: minmax(0, 1fr) 168px; align-items: center; gap: clamp(24px, 4.5vw, 40px); margin-top: 24px; }
 .research-experience-entry { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: center; gap: 24px; margin-top: 24px; }
 .experience-icon { display: grid; place-items: center; aspect-ratio: 1; border-radius: 8px; background: #e6ece1; color: #354c3d; font-family: "TM Garamond", Georgia, serif; font-size: 50px; line-height: 1; }
 .experience-icon-brand { background: #fff; }
 .experience-brand-logo { display: block; width: 80%; height: auto; }
 .experience-details { min-width: 0; }
-.research-experience-entry h3 { margin: 0 0 3px; font-size: 19px; font-weight: 600; line-height: 1.4; }
+.research-experience-entry h3 { margin: 0 0 3px; font-size: 18px; font-weight: 600; line-height: 1.4; }
 .research-experience-entry h3 a { color: #354c3d; text-decoration: none; }
 .research-experience-entry h3 a:hover, .research-experience-entry h3 a:focus-visible { text-decoration: underline; text-decoration-color: #a3b4a3; text-underline-offset: .2em; }
 .experience-institution { margin: 0 0 3px; color: #78847b; font-size: 14px; line-height: 1.5; }
@@ -136,14 +136,14 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 .publication-preview:focus-visible { outline: 2px solid #354c3d; outline-offset: 4px; }
 .publication-details { min-width: 0; grid-column: 1; grid-row: 1; }
 .publication > .publication-preview { grid-column: 2; grid-row: 1; }
-.publication h3 { display: flow-root; margin: 0 0 10px; font-size: 19px; font-weight: 600; line-height: 1.5; text-align: justify; text-align-last: left; }
+.publication h3 { display: flow-root; margin: 0 0 10px; font-size: 17px; font-weight: 600; line-height: 1.5; text-align: justify; text-align-last: left; }
 @keyframes publication-pan {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 .publication-title { color: #354c3d; text-decoration: none; }
 .publication-title:hover, .publication-title:focus-visible { text-decoration: underline; text-decoration-color: #a3b4a3; text-underline-offset: .2em; }
-.publication-links { float: right; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 14px; margin-left: 16px; padding-top: 5px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+.publication-links { float: right; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 14px; margin-left: 14px; padding-top: 3px; font-size: 13px; font-weight: 600; line-height: 1.5; }
 .publication-links a { white-space: nowrap; }
 .publication-authors, .publication-summary { margin: 0 0 10px; color: #566059; font-size: 14px; line-height: 1.8; }
 .publication-summary { display: flow-root; margin-bottom: 0; text-align: justify; text-align-last: left; }
@@ -368,9 +368,9 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 [data-hero="photo"] .hero-backdrop {
   display: block;
   position: relative;
-  width: min(100% - 64px, 896px);
-  aspect-ratio: 2.85 / 1;
-  max-height: 320px;
+  width: min(100% - 64px, 776px);
+  aspect-ratio: 2.75 / 1;
+  max-height: 290px;
   min-height: 190px;
   margin-inline: auto;
   overflow: hidden;
@@ -395,7 +395,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   justify-content: space-between;
   align-items: center;
   gap: 20px 32px;
-  max-width: 960px;
+  max-width: 840px;
   margin-inline: auto;
   padding: 32px 32px 0;
   pointer-events: auto;
@@ -416,7 +416,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 [data-hero="photo"] .social-row { justify-content: flex-end; }
 [data-hero="photo"] .social-arrow { display: none; }
 [data-hero="photo"] .hero > .biography {
-  max-width: 960px;
+  max-width: 840px;
   margin: 28px auto 0;
   padding-inline: 32px;
 }

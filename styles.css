@@ -369,8 +369,8 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   display: block;
   position: relative;
   width: min(100% - 64px, 776px);
-  aspect-ratio: 2.07 / 1;
-  max-height: 375px;
+  aspect-ratio: 1.85 / 1;
+  max-height: 420px;
   min-height: 190px;
   margin-inline: auto;
   overflow: hidden;
@@ -386,7 +386,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   inset: 0;
   /* Trim ~3% off the extreme left edge (stray passerby sleeve) while keeping full headroom,
      curved roofs, lawn, and the blue flower border along the bottom. */
-  background: url("assets/background-333.webp") no-repeat 100% 26% / 104% auto;
+  background: url("assets/background-333.webp") no-repeat 100% 32% / 104% auto;
 }
 [data-hero="photo"] .site-header {
   position: static;
@@ -428,8 +428,8 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 /* Section headings in Georgia (system font on macOS/Windows), matching the name above. */
 [data-hero="photo"] .profile-section h2 { font-family: Georgia, "Noto Serif", serif; letter-spacing: 0; }
 @media (max-width: 760px) {
-  [data-hero="photo"] .hero-backdrop { width: calc(100% - 48px); aspect-ratio: 2.2 / 1; min-height: 168px; border-radius: 12px; }
-  [data-hero="photo"] .hero-backdrop-photo { background-size: cover; background-position: 28% 26%; }
+  [data-hero="photo"] .hero-backdrop { width: calc(100% - 48px); aspect-ratio: 1.9 / 1; min-height: 168px; border-radius: 12px; }
+  [data-hero="photo"] .hero-backdrop-photo { background-size: cover; background-position: 28% 30%; }
   [data-hero="photo"] .site-header { padding: 24px 24px 0; }
   [data-hero="photo"] .hero > .biography { margin-top: 24px; padding-inline: 24px; }
   [data-hero="photo"] .biography p { font-size: 15px; line-height: 1.85; }

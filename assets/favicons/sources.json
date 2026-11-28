@@ -38,5 +38,11 @@
     "id": "rowing",
     "file": "rowing.svg",
     "note": "Rowing pictogram drawn for this site in the same outline style as person.svg."
+  },
+  {
+    "id": "arxiv",
+    "page": "https://arxiv.org/",
+    "file": "arxiv.svg",
+    "note": "Official arXiv logomark path (Simple Icons / CC0) styled in #54705b to match website.svg."
   }
 ]

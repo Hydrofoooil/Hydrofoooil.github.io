@@ -391,29 +391,38 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 [data-hero="photo"] .site-header {
   position: static;
   inset: auto;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 20px 32px;
+  gap: 6px 20px;
   max-width: 840px;
   margin-inline: auto;
   padding: 32px 32px 0;
   pointer-events: auto;
 }
-[data-hero="photo"] .identity { position: static; inset: auto; text-shadow: none; }
+[data-hero="photo"] .identity { position: static; inset: auto; display: contents; text-shadow: none; }
 [data-hero="photo"] .name-en,
 [data-hero="photo"] .name-zh { position: static; width: auto; max-width: none; }
-[data-hero="photo"] .name-en { font-size: 40px; }
-[data-hero="photo"] .name-zh { margin-top: 4px; font-size: 30px; letter-spacing: 7px; }
+[data-hero="photo"] .name-en { grid-column: 1 / -1; grid-row: 1; font-size: 40px; }
+[data-hero="photo"] .name-zh { grid-column: 1; grid-row: 2; margin-top: 0; font-size: 30px; letter-spacing: 7px; }
 [data-hero="photo"] .social-links {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
   position: static;
   transform: none;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  --link-gap: 8px;
   width: auto;
   max-width: none;
   margin-top: 0;
-  align-items: flex-end;
+  font-size: 13.5px;
 }
-[data-hero="photo"] .social-row { justify-content: flex-end; }
+[data-hero="photo"] .social-row { display: contents; }
+[data-hero="photo"] .social-link { padding: .62em .9em; min-height: 38px; }
 [data-hero="photo"] .social-arrow { display: none; }
 [data-hero="photo"] .hero > .biography {
   max-width: 840px;
@@ -441,8 +450,8 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 @media (max-width: 600px) {
   [data-hero="photo"] .hero-backdrop { aspect-ratio: 16 / 9; }
   [data-hero="photo"] .site-header { display: block; }
+  [data-hero="photo"] .identity { display: block; }
   [data-hero="photo"] .name-en { font-size: min(36px, 10vw); }
-  [data-hero="photo"] .name-zh { font-size: 24px; letter-spacing: 6px; }
-  [data-hero="photo"] .social-links { margin-top: 18px; align-items: flex-start; }
-  [data-hero="photo"] .social-row { justify-content: flex-start; }
+  [data-hero="photo"] .name-zh { margin-top: 4px; font-size: 24px; letter-spacing: 6px; }
+  [data-hero="photo"] .social-links { margin-top: 18px; justify-content: flex-start; }
 }

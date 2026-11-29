@@ -83,7 +83,8 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 .biography p.bio-callout, [data-hero="photo"] .biography p.bio-callout { color: #9e2a2b; }
 .biography strong { color: #294032; font-weight: 400; }
 .profile-reference { color: #294032; font-weight: 600; text-decoration-color: #a3b4a3; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.biography .profile-reference { font-weight: 400; }
+.biography .profile-reference { color: #245c85; font-weight: 400; text-decoration: none; }
+.biography .profile-reference:hover, .biography .profile-reference:focus-visible { color: #184263; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .profile-reference:hover, .profile-reference:focus-visible { color: #1f3828; text-decoration-color: currentColor; }
 .link-favicon { display: inline-block; width: 1em; height: 1em; margin-right: .35em; object-fit: contain; vertical-align: -.12em; border-radius: 2px; }
 .bio-entity, .icon-lead { white-space: nowrap; }
@@ -408,23 +409,14 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   display: inline-block;
   grid-column: 2;
   grid-row: 1;
-  justify-self: end;
+  justify-self: start;
   align-self: end;
   padding-bottom: 5px;
   color: #546258;
   font-size: 14.5px;
   font-weight: 400;
   line-height: 1.4;
-  text-decoration: none;
   white-space: nowrap;
-  transition: color .2s;
-}
-[data-hero="photo"] .header-email:hover,
-[data-hero="photo"] .header-email:focus-visible {
-  color: #294032;
-  text-decoration: underline;
-  text-decoration-color: #a3b4a3;
-  text-underline-offset: .2em;
 }
 [data-hero="photo"] .name-zh { grid-column: 1; grid-row: 2; margin-top: 0; font-size: 30px; letter-spacing: 7px; }
 [data-hero="photo"] .social-links {

@@ -357,7 +357,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 /* Photo hero: cropped panoramic banner at the top, name and links on one row below it,
    full-width biography underneath, followed by the profile sections. Scoped to
    <html data-hero="photo">. */
-.hero-backdrop, .hero-photo-cue { display: none; }
+.hero-backdrop, .hero-photo-cue, .header-email { display: none; }
 [data-hero="photo"] .hero {
   display: block;
   height: auto;
@@ -403,7 +403,29 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 [data-hero="photo"] .identity { position: static; inset: auto; display: contents; text-shadow: none; }
 [data-hero="photo"] .name-en,
 [data-hero="photo"] .name-zh { position: static; width: auto; max-width: none; }
-[data-hero="photo"] .name-en { grid-column: 1 / -1; grid-row: 1; font-size: 40px; }
+[data-hero="photo"] .name-en { grid-column: 1; grid-row: 1; font-size: 40px; }
+[data-hero="photo"] .header-email {
+  display: inline-block;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: end;
+  padding-bottom: 5px;
+  color: #546258;
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s;
+}
+[data-hero="photo"] .header-email:hover,
+[data-hero="photo"] .header-email:focus-visible {
+  color: #294032;
+  text-decoration: underline;
+  text-decoration-color: #a3b4a3;
+  text-underline-offset: .2em;
+}
 [data-hero="photo"] .name-zh { grid-column: 1; grid-row: 2; margin-top: 0; font-size: 30px; letter-spacing: 7px; }
 [data-hero="photo"] .social-links {
   grid-column: 2;
@@ -453,5 +475,6 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   [data-hero="photo"] .identity { display: block; }
   [data-hero="photo"] .name-en { font-size: min(36px, 10vw); }
   [data-hero="photo"] .name-zh { margin-top: 4px; font-size: 24px; letter-spacing: 6px; }
-  [data-hero="photo"] .social-links { margin-top: 18px; justify-content: flex-start; }
+  [data-hero="photo"] .header-email { display: inline-block; margin-top: 8px; padding-bottom: 0; font-size: 14px; }
+  [data-hero="photo"] .social-links { margin-top: 14px; justify-content: flex-start; }
 }

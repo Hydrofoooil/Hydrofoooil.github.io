@@ -393,7 +393,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   position: static;
   inset: auto;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 6px 20px;
   max-width: 840px;

@@ -15,6 +15,7 @@
 | `微信图片_20261008203403_823_31.jpg` | `source/微信图片_20261008203403_823_31.jpg` | `d93183e079b8b3ba0631f1b906ce95985b523d8bb50a64a3bcf53562cddbd97e` |
 | `assets/favicons/zju-official-mark.png` | `source/zju-official-mark.png` | `dc914cc634bdcd9b871c84686817c12287c6bafd309f083a1054040aee806fca` |
 | `assets/portrait.webp` | `legacy/portrait.webp` | `36b1540cafcede4ae162cbc3947ed9e0aed611e1c521cbf781d16fb51f36b220` |
+| `assets/publications/egomatrix-overview.webp` | `legacy/egomatrix-overview.webp` | `f222a61aa3fc4ea0fd523e860777ae62648aafc9cf7877f855efbd1b71958872` |
 | `assets/splash-mask.svg` | `legacy/splash-mask.svg` | `ffd75cf9b1ca132838df2fdcc56ba0689c38ad6bf09d50b6c0707440b33a8407` |
 | `scripts/build_contour_mask.py` | `legacy/scripts/build_contour_mask.py` | `285e287264d270aede2d39be898b3ae990a4acc733147b8ed53c4b0f7c3e67ac` |
 | `scripts/splash_engine.py` | `legacy/scripts/splash_engine.py` | `eda7f03c265e356a3dfdbf247b24d215806b4fc36224f55c0984fd5d13ea8ceb` |

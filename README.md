@@ -127,7 +127,18 @@ CV 按钮在新标签页打开英文简历 `assets/CV_EN.pdf`。更新简历时�
 
 首页雾化过渡使用 Three.js 0.134.0 的透明着色器与 GSAP 3.15.0 内置的 [Observer](https://gsap.com/docs/v3/Plugins/Observer/)。网页固定为一个窗口的高度，滚轮和触摸手势直接推进同一场景中的动画。`assets/living-ink-mask.js` 从工作台保存的墨迹蒙版生成距离场，直接改变照片的透明度轮廓：边缘流动、羽化、变成浅色雾丝并逐步向内消散；暂停滚动时，过渡中的边缘仍缓慢流动。`assets/hero-transition.js` 同步让照片围绕人像缩小、333.png 背景逐渐显现、姓名向上离开，个人介绍和后续内容从窗口底部升起；文字所在容器完全透明，不携带第二页背景。反向操作恢复人像和原始墨迹轮廓。支持方向键、Page Up/Down、Home/End 和原有锚点链接。活动蒙版是本项目的自定义着色器，未使用另一个雾层覆盖固定照片。Three.js 与 GSAP 保存在 `assets/vendor/`，运行不依赖外部 CDN；授权见对应目录。工作台 iframe、减少动效模式或不支持 WebGL 的环境保留原有滚动页面。
 
-个人介绍包含英文正文、Research Experience、Publications 与 Selected Honors；经历按倒序展示 Kinetix AI 和 ScaleLab，论文展示 OmniHOI 与 EgoMatrix。论文采用左侧文字、右侧方形预览图：OmniHOI 使用项目主页 Real-world deployment 的上下视频对比，EgoMatrix 使用论文第一页主图，两者均水平循环滚动；悬停只暂停横向滚动，OmniHOI 的人类演示和机器人视频继续播放。预览框为固定大小的正方形（桌面 180px，窄屏 160px / 104px），与文字顶端对齐，并带有柔和投影。素材位于 `assets/publications/`，`preview.js` 同步重复视频，并在不可见或系统要求减少动效时暂停播放。内容位于 `index.html`，样式位于 `styles.css`，修改首页图片或排版时保留个人介绍内容。
+个人介绍包含英文正文、Research Experience、Publications 与 Selected Honors。经历按倒序展示 Kinetix AI 和 ScaleLab。
+
+[Publications 结构图](publications.svg) 对应 `index.html` 中的 `#publications`。桌面端左侧为 168px 方形动态预览，右侧为论文信息，两栏垂直居中。屏宽不超过 760px 时，预览在左侧缩至 160px，标题从右侧开始绕排，摘要在图下方通栏显示。屏宽不超过 520px 时，预览缩至 104px。布局由 `styles.css` 控制。
+
+作者姓名与主页链接在各篇论文的 `.publication-authors` 中维护。带下划线的姓名在新标签页打开个人主页，未确认链接的姓名保留纯文字。通讯作者标记放在链接外。
+
+OmniHOI 连续横向滚动，上下对比人类示范与真机执行。EgoMatrix 每 6 秒向左滑动一格，依次展示倒杯、喷花、倾倒盘子、叠盒和刷杯。上排是人类示范，下排是同场景的合成机器人画面。两排展示同一任务，动作时序可能略有差异。
+
+EgoMatrix 素材来自[项目主页](https://spikew726.github.io/EgoMatrix/)的自采演示。按[演示目录](https://spikew726.github.io/EgoMatrix/demo-catalog.js)中 `bi4_pour_cups`、`bi9_spray_flowers`、`bi8015_move_plates`、`bi3_full_sequence`、`bi2_full_retrained` 各自的 `01_human` 和 `03_fused_same_scene` 配对，合成为 5 格并排的本地视频 `assets/publications/egomatrix-teaser.mp4` 和同名 WebP 封面。更换任务数量时需同步调整 `styles.css` 中的横滑步幅与时间。
+
+两篇论文都用两份相同的视频实现无缝循环。`assets/publications/preview.js` 同步播放进度，在预览不可见或系统要求减少动效时暂停播放。悬停和键盘聚焦只暂停横移，视频继续播放。
+
 点击「应用到本地主页」同时写入姓名文字和 `assets/homepage-layout.css` / `assets/homepage-layout.json`；网页作为静态站点运行，视频与滚动动效通过本地 JavaScript 增强。
 本地预览地址为工作台同一端口下的 `/homepage/`。
 `npm run check:layout` 检查实际拖动、键盘定位、方案往返及桌面/手机预览与网页一致性，检查后恢复本地主页并删除测试方案。

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 228" role="img" aria-labelledby="title desc">
+  <title id="title">Publications 组件结构</title>
+  <desc id="desc">每篇论文先放动态预览，再放论文信息。styles.css 控制布局和滚动，preview.js 同步视频播放。</desc>
+  <rect width="720" height="228" rx="12" fill="#fafbf8"/>
+  <g font-family="system-ui, sans-serif" fill="#294032" font-size="15">
+    <text x="24" y="34" font-weight="bold">index.html　/　#publications　/　article.publication</text>
+    <rect x="24" y="52" width="276" height="88" rx="8" fill="#e6ece1"/>
+    <rect x="316" y="52" width="380" height="88" rx="8" fill="#eef0ea"/>
+    <g font-family="monospace" font-weight="bold">
+      <text x="44" y="86">.publication-preview</text>
+      <text x="336" y="86">.publication-details</text>
+    </g>
+    <text x="44" y="116">人类示范与机器人视频上下对照</text>
+    <text x="336" y="116">标题、项目与论文链接、作者主页、摘要和年份</text>
+    <text x="24" y="174">styles.css　左图右文，OmniHOI 连续滚动，EgoMatrix 逐项横滑</text>
+    <text x="24" y="202">assets/publications/preview.js　同步视频，按可见性和动效偏好控制播放</text>
+  </g>
+</svg>

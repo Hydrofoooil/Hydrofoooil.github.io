@@ -6,6 +6,7 @@ for (const preview of document.querySelectorAll('.publication-preview')) {
   let visible = false;
   const update = () => {
     const playing = visible && !motion.matches;
+    preview.classList.toggle('is-playing', playing);
     for (const video of videos) {
       video.muted = true;
       if (playing) video.play().catch(() => {});

@@ -63,10 +63,6 @@
         a.removeAttribute("aria-disabled");
         a.removeAttribute("title");
         a.querySelector(".soon")?.remove();
-        if (a.dataset.link === "paper") {
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-        }
         if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
       } else {
         a.classList.add("is-soon");
@@ -529,11 +525,6 @@
     }
     for (const el of $$("[data-chart]")) {
       ({ transfer: transferChart, recon: reconTable, e2e: e2eBars })[el.dataset.chart](el, R);
-    }
-    const nav = $("[data-nav]");
-    if (nav) {
-      const hero = $(nav.dataset.nav);
-      new IntersectionObserver((es) => nav.classList.toggle("is-solid", !es[0].isIntersecting), { rootMargin: "-64px 0px 0px 0px" }).observe(hero);
     }
   }
 

@@ -98,6 +98,9 @@ img, video { max-width: 100%; }
 
 /* ---------- sections ---------- */
 section { padding: 64px 0 8px; }
+.hm, .method-stage {
+  background-image: linear-gradient(to right, var(--bg), transparent 15% 85%, var(--bg));
+}
 .h2 {
   margin: 0 0 30px; text-align: center; font: 600 34px/1.15 var(--font-serif);
   letter-spacing: -.012em; font-variation-settings: "opsz" 40;
@@ -105,10 +108,10 @@ section { padding: 64px 0 8px; }
 .h2::after { content: ""; display: block; width: 36px; height: 3px; margin: 16px auto 0; border-radius: 2px; background: var(--accent); opacity: .85; }
 .h3 { margin: 0 0 8px; font: 600 24px/1.25 var(--font-serif); letter-spacing: -.008em; font-variation-settings: "opsz" 28; }
 .lead { margin: 0 0 24px; color: var(--ink-2); font-size: 17px; }
-#abstract { padding-top: 48px; scroll-margin-top: 58px; }
+#abstract { padding-top: 48px; }
 .method-stage { padding: 56px 0; }
-.method-stage-1 { margin-top: 48px; background: #eef4fc; }
-.method-stage-2 { background: #fff4e9; }
+.method-stage-1 { margin-top: 48px; background-color: #eef4fc; }
+.method-stage-2 { background-color: #fff4e9; }
 .method-stage .fig img { mix-blend-mode: multiply; }
 .method-stage-label {
   display: inline-flex; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.8);
@@ -163,7 +166,7 @@ section { padding: 64px 0 8px; }
 .subhead .lead { margin: 0; font-size: 16.5px; }
 
 /* ---------- BibTeX, footer ---------- */
-#bibtex { padding-top: 56px; scroll-margin-top: 58px; }
+#bibtex { padding-top: 56px; }
 .bib { position: relative; }
 .bib pre {
   margin: 0; padding: 20px 22px; overflow-x: auto; border-radius: 14px;

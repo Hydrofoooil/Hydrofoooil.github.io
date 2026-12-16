@@ -27,7 +27,7 @@ if (reducedMotion || !teaser.canPlayType('video/mp4') || teaser.error) showIllus
 
 // Title, handoff (0 for execution only) and duration in seconds.
 const tasks = {
-  bridge: ['Da Vinci bridge', 0, 113.375],
+  bridge: ['Da Vinci bridge', 0, 75.583333],
   bow: ['Bow tying', 13.875, 127.1],
   pins: ['Pushpin art', 8.0, 172.2],
   knot: ['Knot tying', 11.625, 101.925],

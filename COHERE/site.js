@@ -27,7 +27,7 @@ if (reducedMotion || !teaser.canPlayType('video/mp4') || teaser.error) showIllus
 
 // Title, handoff (0 for execution only) and duration in seconds.
 const tasks = {
-  bridge: ['Da Vinci bridge', 0, 109.925],
+  bridge: ['Da Vinci bridge', 0, 113.375],
   bow: ['Bow tying', 13.875, 127.1],
   pins: ['Pushpin art', 8.0, 172.2],
   knot: ['Knot tying', 11.625, 101.925],
@@ -74,7 +74,7 @@ const moreDemos = find('#more-demos');
 const demo = find('#demo').content.firstElementChild;
 function addDemo(gallery, task) {
   const [title, handoff, duration] = tasks[task];
-  const label = title + (task === 'knot' || task === 'bridge' ? ', episode excerpts' : ', variable speed');
+  const label = title + (task === 'knot' ? ', episode excerpts' : ', variable speed');
   const path = 'assets/videos/' + task + '-paced';
   const figure = demo.cloneNode(true);
   figure.id = 'demo-' + task;

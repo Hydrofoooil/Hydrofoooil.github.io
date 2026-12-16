@@ -305,14 +305,13 @@ video { display: block; width: 100%; aspect-ratio: 4/3; background: #111; object
 /* Method */
 #abstract > div, #method figure, .principles, #cite { display: grid; gap: 1rem var(--gutter) }
 #method > figure { margin-top: 1.35rem; row-gap: .5rem }
-#method > figure .expand { width: min(100%, 774px); justify-self: center }
+#method > figure .expand { width: min(100%, 900px); justify-self: center }
 #method > figure h3 { margin-bottom: .25rem }
 #method img { height: auto }
 #method h3 { font-size: 1.4rem; line-height: 1.25; margin-bottom: .7rem }
 #method strong { padding: 0 .19em; border-radius: 2px }
 .principles, .method-details { font-size: 1.125rem; line-height: 1.48 }
 .principles { margin-top: 1.25rem }
-.revision { color: #164ac5 }
 .principles h4 { font-size: 1.22rem; line-height: 1.3; margin-bottom: .4rem }
 .method-details { display: grid; margin-top: 2rem; row-gap: 1.5rem }
 .method-details .expand { justify-self: center; max-width: 100% }

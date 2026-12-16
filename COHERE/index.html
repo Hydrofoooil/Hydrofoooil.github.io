@@ -6,9 +6,9 @@
   <title>COHERE — Scaling Unattended Evolution of Robot-Use Agents in the Real World</title>
   <meta name="description" content="Five robots practice manipulation without human resets. See how COHERE turns setup and execution into a shared library of tools and skills.">
   <link rel="icon" href="assets/paper.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="timeline.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=6c1281fe">
+  <link rel="stylesheet" href="timeline.css?v=8">
+  <script src="site.js?v=8495eca5" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -17,22 +17,35 @@
 
   <main>
     <section id="overview" aria-labelledby="title">
+      <div class="project-logos">
+        <img class="physical-rsi" src="assets/PhysicalRSI-Project.svg" width="453" height="104" alt="PhysicalRSI Project">
+        <img class="mmlab" src="assets/HKU_MMLAB.png" width="512" height="146" alt="HKU MMLab">
+      </div>
       <h1 id="title">Scaling Unattended Evolution of<br> <span>Robot-Use</span> Agents in the Real World</h1>
       <p class="authors">
         <span><a href="https://hydrofoooil.github.io/" target="_blank" rel="noopener noreferrer">Ting Mao</a><sup>1,2</sup></span>
-        <span>Bin Qiu<sup>1,3</sup></span>
+        <span>Bin Qiu<sup>2,3</sup></span>
         <span><a href="https://cyanhaze.github.io/" target="_blank" rel="noopener noreferrer">Kai Cheng</a><sup>1,2</sup></span>
-        <span><a href="https://shihao1895.github.io/" target="_blank" rel="noopener noreferrer">Hao Shi</a><sup>1,4</sup></span>
-        <span>Yiming Meng<sup>1,5</sup></span>
-        <span><a href="https://yanming03.github.io/" target="_blank" rel="noopener noreferrer">Yanming Shao</a><sup>1,4,*</sup></span>
+        <span><a href="https://shihao1895.github.io/" target="_blank" rel="noopener noreferrer">Hao Shi</a><sup>2,4</sup></span>
+        <span>Yiming Meng<sup>2,5</sup></span>
+        <span><a href="https://yanming03.github.io/" target="_blank" rel="noopener noreferrer">Yanming Shao</a><sup>2,4,*</sup></span>
         <span><a href="https://yaomarkmu.github.io/" target="_blank" rel="noopener noreferrer">Yao Mu</a><sup>5</sup></span>
-        <span><a href="http://luoping.me/" target="_blank" rel="noopener noreferrer">Ping Luo</a><sup>1,4,†</sup></span>
+        <span><a href="http://luoping.me/" target="_blank" rel="noopener noreferrer">Ping Luo</a><sup>2,4,†</sup></span>
       </p>
       <p class="affiliations">
-        <span><sup>1</sup>Kinetix AI</span> <span><sup>2</sup>Zhejiang University</span>
-        <span><sup>3</sup>Southeast University</span> <span><sup>4</sup>The University of Hong Kong</span>
+        <span><sup>1</sup>Zhejiang University</span>
+        <span><sup>2</sup>Kinetix AI</span>
+        <span><sup>3</sup>Southeast University</span>
+        <span><sup>4</sup>The University of Hong Kong</span>
         <span><sup>5</sup>Shanghai Jiao Tong University</span>
       </p>
+      <div class="affiliation-logos" aria-hidden="true">
+        <span class="zju"></span>
+        <span class="kinetix"></span>
+        <span class="seu"></span>
+        <span class="hku"></span>
+        <span class="sjtu"></span>
+      </div>
       <p class="note"><sup>*</sup> Project Lead&emsp;<sup>†</sup> Corresponding author</p>
       <nav aria-label="Paper resources">
         <button class="paper" type="button" disabled title="Paper not yet available">
@@ -72,28 +85,41 @@
         </summary>
         <div>
           <p>Robot-use agents (RUAs) control robots by building and refining programmatic tools and distilling skills from experience, offering a path to continual self-improvement without retraining.
-            In the real world, however, self-evolution faces three bottlenecks: manual scene resets, a single agent overloaded with planning and execution, and inference latency that stalls the robot.
-            We present <strong>COHERE</strong>, where an Executor and a Resetter, each with a dedicated System&nbsp;2 planner, issue anonymized subgoals to a shared System&nbsp;1 coding agent on a pipelined, low-latency runtime.
-            Operating through the same System&nbsp;1, the Resetter arranges scenes and judges results, removing human resets while turning restoration into practice.</p>
-          <p>Additionally, instead of pausing execution to reflect, <strong>COHERE</strong> separates reflection from manipulation through an asynchronous Writer–Reviewer loop in the background.
-            By analyzing full episode traces beyond what any acting agent retains in memory, these dedicated agents systematically identify recurring failure modes and inefficiencies to produce targeted, validated skills and composite tools.
-            Across bimanual robots of different embodiments, <strong>COHERE</strong> shares this evolving skill and tool library via an embodiment-agnostic interface, enabling cross-embodiment transfer and continual capability growth.</p>
+            In the real world, however, self-evolution faces four bottlenecks: manual scene resets, a single agent overloaded with planning and execution, inference latency that stalls the robot, and synchronous reflection that pauses execution while relying on the acting agent's limited memory.
+            We present <strong>COHERE</strong>, where an Executor and a Resetter, each with a dedicated planner as System&nbsp;2, issue anonymized subgoals to a shared System&nbsp;1 coding agent on a pipelined, low-latency runtime.
+            Operating through the same System&nbsp;1, the Resetter arranges scenes, removing human resets while turning restoration into practice.</p>
+          <p>Additionally, instead of pausing execution to reflect, <strong>COHERE</strong> separates reflection from manipulation through an asynchronous Writer–Reviewer loop in the background. By analyzing full episode traces beyond what any acting agent retains in memory, these dedicated agents systematically identify recurring failure modes and inefficiencies to produce targeted, validated skills and composite tools.
+            Across bimanual robots of different embodiments, <strong>COHERE</strong> shares this evolving skill and tool library via an embodiment-agnostic interface, enabling cross-embodiment transfer and continual capability growth.
+            <strong>COHERE</strong> operated five robots for over 200 robot-hours with zero human resets. With evolved library, fresh agents completed demanding tasks approaching the hardware limits of bimanual parallel-jaw grippers.</p>
         </div>
       </details>
     </section>
 
     <section id="demos" aria-labelledby="demo-heading">
       <h2 id="demo-heading">Real-world demos</h2>
-      <div class="gallery"></div>
-      <template id="demo-pair">
-        <figure class="pair">
+      <p>The Resetter prepares the scene and the Executor takes over.
+        <strong>Drag the colored progress bar</strong> to jump to any point.</p>
+      <div class="gallery" id="highlights"></div>
+      <details id="more-demos">
+        <summary>
+          <span></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="gallery"></div>
+      </details>
+      <template id="demo">
+        <figure>
           <figcaption>
-            <span class="resetter">Resetter</span>
             <strong></strong>
-            <span class="executor">Executor</span>
+            <button type="button" class="play"></button>
           </figcaption>
-          <video controls muted loop playsinline preload="none"></video>
-          <video controls muted loop playsinline preload="none"></video>
+          <video muted loop playsinline preload="none"></video>
+          <div class="track">
+            <span class="resetter" aria-current="step">Resetter</span>
+            <span class="executor">Executor</span>
+            <input type="range" value="0" step=".025">
+          </div>
+          <p></p>
         </figure>
       </template>
     </section>
@@ -111,7 +137,8 @@
             <div>
               <h4>Hierarchical Control</h4>
               <p>The <strong class="executor">Executor</strong> plans the task. The <strong class="resetter">Resetter</strong> sets it up and judges success.
-                Both System&nbsp;2 planners share one <strong class="system1">System&nbsp;1</strong> coding agent.</p>
+                Both System&nbsp;2 planners <span class="revision">set goals and constraints for the same</span> <strong class="system1">System&nbsp;1</strong> coding agent.
+                <span class="revision">It chooses the motions and reports progress so the planner can adjust the next step.</span></p>
             </div>
             <div>
               <h4>Reset as Practice</h4>
@@ -132,7 +159,7 @@
             <img src="assets/architecture.png" width="2786" height="2634" loading="lazy" alt="Four layers per robot. Commands flow from the agents through the client and server to the robot PC. Camera observations flow back to the agents, and three guards report errors to System 1.">
           </a>
           <figcaption>
-            <h3>Architecture</h3>
+            <h3>Software Stack</h3>
             <dl>
               <dt>Agent</dt>
               <dd>The MCP Tool Server lets System&nbsp;1 use the same tools across embodiments.</dd>
@@ -146,23 +173,26 @@
           </figcaption>
         </figure>
         <figure>
-          <a class="expand timeline" href="assets/timeline.png" target="_blank" rel="noopener">
-            <img src="assets/timeline.png" width="4029" height="3076" loading="lazy" alt="With action pipelining, model inference overlaps arm motion. A failed action clears the queue and triggers replanning.">
-            <svg display="none" viewBox="0 0 4029 3076" aria-hidden="true">
+          <a class="expand timeline" href="assets/timeline.png?v=8" target="_blank" rel="noopener">
+            <img src="assets/timeline.png?v=8" width="3737" height="3731" loading="lazy" alt="The arm waits during planning unless pipelining lets it keep moving. Failures clear the queue and trigger replanning. During Episode 2, the Writer and Reviewer use Episode 1 traces to prepare library v2 for Episode 3.">
+            <svg display="none" viewBox="0 0 3737 3731" aria-hidden="true">
               <g id="runtime-bars">
-                <path stroke="#3477ac" d="M590 360H1085 M1694 360H2223 M2830 360H3360 M600 1569H1168 M1745 1569H2326 M2680 1569H3198 M3429 1569H3952 M607 2575H1169 M1280 2575H1809"/>
-                <path stroke="#d1621d" d="M1117 592H1654 M2260 592H2794 M3396 592H3960 M1220 1810H1740 M1778 1810H2324 M2361 1810H2606 M2643 1810H3208 M3245 1810H3643 M590 2813H1193 M1232 2813H1802 M2802 2813H3388"/>
-                <path stroke="#697481" stroke-dasharray="16 38" d="M588 592H1080 M1693 592H2220 M2830 592H3358 M590 1810H1176 M1950 2813H2760"/>
-                <path stroke="#bc8d22" d="M589 1202H1038 M3570 1202H3954"/>
-                <path stroke="#ce441e" d="M1955 2575H2752"/>
+                <path stroke="#3477ac" d="M608 328H1057 M1611 328H2093 M2646 328H3128 M617 1431H1135 M1661 1429H2185 M2509 1430H2980 M3191 1427H3663 M622 2344H1135 M1233 2344H1718"/>
+                <path stroke="#d1621d" d="M1090 538H1575 M2128 538H2612 M3162 538H3674 M1182 1646H1653 M1689 1646H2184 M2220 1646H2442 M2478 1646H2990 M3025 1646H3385 M608 2559H1156 M1192 2559H1710 M2622 2559H3153"/>
+                <path stroke="#697481" stroke-dasharray="15 35" d="M606 538H1056 M1609 538H2091 M2646 538H3126 M606 1646H1147 M1843 2559H2586"/>
+                <path stroke="#bc8d22" stroke-width="10" d="M608 1101H1016 M3323 1098H3664"/>
+                <path stroke="#ce441e" d="M1849 2344H2576"/>
+                <path stroke="#d1621d" stroke-width="10" d="M607 3137H1366 M1402 3137H2766 M2802 3137H3672"/>
+                <path stroke="#277942" d="M1461 3397H2084 M2217 3397H2661"/>
+                <path stroke="#3477ac" d="M607 3665H2766 M2802 3665H3672"/>
               </g>
-              <path class="failure" d="M1808 2706l92 92m0-92-92 92"/>
-              <path class="clock" d="M570 417v1 M570 1627v1"/>
-              <path class="clock retry" d="M570 2632v1"/>
+              <path class="failure" d="M1716 2459l84 84m0-84-84 84"/>
+              <path class="clock" d="M590 379v1 M590 1480v1 M590 3173v1"/>
+              <path class="clock retry" d="M590 2394v1"/>
             </svg>
           </a>
           <figcaption>
-            <h3>Runtime</h3>
+            <h3 id="runtime">Runtime</h3>
             <dl>
               <dt>(a)</dt>
               <dd>The arm waits while System&nbsp;1 plans each move. Every report includes images.</dd>
@@ -170,6 +200,8 @@
               <dd>With FastRUA’s action pipelining, System&nbsp;1 can plan a grasp while the arm reaches for a mug. Images arrive when the queue empties.</dd>
               <dt>(c)</dt>
               <dd>A failure clears the queue. The arm holds its pose while System&nbsp;1 replans from fresh images.</dd>
+              <dt>(d)</dt>
+              <dd>During Episode&nbsp;2, the Writer proposes updates based on Episode&nbsp;1’s records and the Reviewer checks them. Approved changes take effect when Episode&nbsp;3 starts.</dd>
             </dl>
           </figcaption>
         </figure>

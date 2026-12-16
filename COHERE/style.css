@@ -70,6 +70,31 @@ main { width: 91%; max-width: 1160px; margin: 0 auto 5rem }
 
 /* Title page */
 #overview { padding-top: clamp(2rem, 6vh, 4.5rem); text-align: center }
+.project-logos {
+  position: absolute;
+  top: 0;
+  right: clamp(1rem, 2.2vw, 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: clamp(17.75rem, 30.4vw, 25rem);
+  max-width: calc(100% - 2rem);
+}
+.project-logos img { height: auto }
+.project-logos::after {
+  content: "";
+  position: absolute;
+  left: 71%;
+  top: 36%;
+  height: 48%;
+  border-left: 1px solid #b6b6b6;
+}
+.physical-rsi {
+  width: 70%;
+  filter: brightness(1.04); /* Match the SVG's off-white background to the page. */
+}
+/* Align the two marks despite the extra space above the PhysicalRSI lettering. */
+.mmlab { width: 26.5%; transform: translateY(20%) }
 h1 {
   margin: 0 auto 1.4rem;
   font-size: min(5.6vw, 3.08rem);
@@ -89,6 +114,23 @@ h1 span, .authors span, .affiliations span { white-space: nowrap }
 .authors span, .affiliations span { display: inline-block; margin: 0 .31em }
 sup { line-height: 0; font-size: .67em; color: #454545; margin-inline: .12em }
 .affiliations { font-size: 1.04rem; margin-top: .25rem; color: #454545 }
+.affiliation-logos {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 2.75rem);
+  margin: .85rem 0 .7rem;
+}
+.affiliation-logos span {
+  width: clamp(2.375rem, 11vw, 3.5rem);
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+}
+/* Show the K from the vector wordmark and omit the white margin around the ZJU seal. */
+.affiliation-logos .kinetix { background-image: url(assets/affiliations/kinetix.svg); background-position: left top; background-size: 519%; scale: .83 }
+.affiliation-logos .zju { background-image: url(assets/affiliations/zju.png); background-size: 220% }
+.affiliation-logos .seu { background-image: url(assets/affiliations/seu.png) }
+.affiliation-logos .hku { background-image: url(assets/affiliations/hku.png) }
+.affiliation-logos .sjtu { background-image: url(assets/affiliations/sjtu.png) }
 .note { font: .92rem/1.4 var(--sans); margin-top: .2rem; color: var(--muted) }
 .note sup { vertical-align: baseline; font-size: .96em }
 nav {
@@ -100,14 +142,14 @@ nav {
   font: bold 1.05rem/1.2 var(--sans);
   margin: 1.45rem auto 0;
 }
-nav > *, #copy, #abstract summary {
+nav > *, #copy, summary {
   display: inline-flex;
   align-items: center;
   gap: .4em;
   min-height: 2.25rem;
   color: var(--ink);
 }
-nav > *, #abstract summary { padding: 0 1rem; border: 1px solid var(--ink); border-radius: 6px }
+nav > *, summary { padding: 0 1rem; border: 1px solid var(--ink); border-radius: 6px }
 nav > :hover { text-decoration: none; filter: brightness(.96) }
 nav svg { width: 1.04em; height: 1.04em }
 .paper { background: #fff2cc }
@@ -138,7 +180,7 @@ nav [href="#demos"], .resetter { background: var(--peach) }
   text-wrap: balance;
 }
 .intro { max-width: 54rem; margin: .5rem auto; text-wrap: balance }
-#abstract summary {
+summary {
   justify-content: center;
   margin-top: .35rem;
   min-width: 10.75rem;
@@ -147,10 +189,10 @@ nav [href="#demos"], .resetter { background: var(--peach) }
   background: #f1f6fb;
   cursor: pointer;
 }
-#abstract summary::-webkit-details-marker { display: none }
-#abstract summary:hover, #abstract[open] summary { background: var(--blue) }
+summary::-webkit-details-marker { display: none }
+summary:hover, details[open] summary { background: var(--blue) }
 #abstract:not([open]) summary span:last-of-type, #abstract[open] summary span:first-of-type { display: none }
-#abstract[open] summary svg { transform: rotate(180deg) }
+details[open] summary svg { transform: rotate(180deg) }
 #abstract > div { margin-top: .9rem; text-align: left }
 @media (width > 960px) and (height <= 800px) {
   #overview { padding-top: 1.5rem }
@@ -172,22 +214,93 @@ h2 {
 }
 
 /* Demonstrations */
-#demo-heading { margin-bottom: 1.3rem }
-.gallery, .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.gallery { gap: 1.25rem var(--gutter) }
-.pair { gap: .5rem }
-.pair figcaption {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  font-size: 1.25rem;
-  line-height: 1.25;
+#demos > p { margin: .65rem 0 1.3rem }
+#more-demos, #more-demos .gallery { margin-top: 1.25rem }
+#more-demos summary { display: flex; width: min(15rem, 100%); margin: auto }
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem var(--gutter);
 }
-.pair span { font: bold .95rem/1.4 var(--sans); padding: 0 .45em; border-radius: 2px }
-.pair .resetter { justify-self: start }
-.pair .executor { justify-self: end }
+.gallery figure { flex: 0 0 calc((100% - var(--gutter)) / 2); min-width: 0 }
+@media (width >= 63.5rem) {
+  .gallery figure { flex-basis: calc((100% - 2 * var(--gutter)) / 3) }
+}
+.gallery figcaption {
+  position: relative;
+  text-align: center;
+  margin-bottom: .45rem;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.56em;
+  padding-inline: 2rem;
+}
+.gallery figcaption strong { font-size: min(1em, 6cqi) }
+.gallery .play {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2rem;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.gallery .play::before { content: ""; border: 6px solid transparent; border-left: 10px solid currentColor; border-right: 0 }
+.gallery .playing::before { width: 4px; height: 12px; border: solid currentColor; border-width: 0 3px }
+.gallery video { cursor: pointer }
+.gallery p { margin-top: .45rem; font: 1.05rem/1.4 var(--sans); color: #505050 }
 video { display: block; width: 100%; aspect-ratio: 4/3; background: #111; object-fit: contain }
+.track {
+  --split: calc(var(--handoff) * 100%);
+  --time: 0%;
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: var(--split) 1fr;
+  font: .95rem/2rem var(--sans);
+  text-align: center;
+  color: #595959;
+}
+.track span { padding-top: 4px }
+/* Fit the label to short resets without moving the handoff. */
+.track .resetter { font-size: min(.95rem, 24cqi * var(--handoff)) }
+.track .executor { box-shadow: inset 2px 0 white }
+.track .resetter[aria-current] { font-weight: bold; color: #853907 }
+.track .executor[aria-current] { font-weight: bold; color: #174f7c }
+/* Center only the active label when the reset is too narrow for text. */
+.track.short-reset {
+  display: block;
+  background: linear-gradient(to right, var(--peach) var(--split), var(--blue) var(--split));
+}
+.track.short-reset span { display: none }
+.track.short-reset [aria-current] { display: block; background: none; box-shadow: none; font-size: inherit }
+.track::before, .track::after { content: ""; position: absolute; top: 0 }
+.track::before {
+  inset-inline: 0;
+  height: 4px;
+  background: linear-gradient(to right, #d1621d var(--split), #3477ac var(--split));
+  clip-path: inset(0 calc(100% - var(--time)) 0 0);
+}
+.track::after { left: clamp(0px, var(--time) - 1.5px, 100% - 3px); width: 3px; height: 10px; background: var(--ink) }
+.track input {
+  appearance: none;
+  touch-action: pinch-zoom;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.track input::-webkit-slider-thumb { appearance: none; width: 1px }
+.track input::-moz-range-thumb { width: 1px; border: none }
+.track:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px }
 
 /* Method */
 #abstract > div, #method figure, .principles, #cite { display: grid; gap: 1rem var(--gutter) }
@@ -199,10 +312,12 @@ video { display: block; width: 100%; aspect-ratio: 4/3; background: #111; object
 #method strong { padding: 0 .19em; border-radius: 2px }
 .principles, .method-details { font-size: 1.125rem; line-height: 1.48 }
 .principles { margin-top: 1.25rem }
+.revision { color: #164ac5 }
 .principles h4 { font-size: 1.22rem; line-height: 1.3; margin-bottom: .4rem }
 .method-details { display: grid; margin-top: 2rem; row-gap: 1.5rem }
 .method-details .expand { justify-self: center; max-width: 100% }
 .method-details img { width: auto; max-width: 100%; max-height: 400px }
+.method-details .timeline img { max-height: 480px }
 .method-details dl { display: grid; grid-template-columns: auto 1fr; gap: .65rem 1em }
 .method-details dt { font-weight: bold }
 @media (width > 820px) {
@@ -216,7 +331,8 @@ video { display: block; width: 100%; aspect-ratio: 4/3; background: #111; object
     align-items: center;
   }
   #method .method-details figure { display: contents }
-  #method .method-details img { max-height: min(35vw, 400px) }
+  .method-details img { max-height: min(35vw, 400px) }
+  .method-details .timeline img { max-height: min(42vw, 480px) }
   .method-details figure:first-child .expand { grid-area: architecture }
   .method-details figure:last-child .expand { grid-area: runtime }
   .method-details figure:first-child figcaption { grid-area: arch-text; padding: 1rem 0 1rem 2rem }
@@ -259,18 +375,21 @@ dialog button:hover { color: #ccc }
 #image-viewer .zoomed .sheet { width: max(1500px, 140%); max-height: none }
 #image-viewer .zoomed img { cursor: zoom-out }
 
+@media (max-width: 1600px) {
+  #overview { padding-top: clamp(3.5rem, 5.3vw, 4.25rem) }
+}
 @media (max-width: 960px) {
   .authors { font-size: 1.075rem }
   .authors span, .affiliations span { margin: 0 .2em }
   .affiliations { font-size: .97rem }
 }
 @media (max-width: 820px) {
-  .gallery { grid-template-columns: 1fr }
   .method-details figcaption { display: contents }
   #method .method-details h3 { order: -1; margin-bottom: 0 }
 }
 @media (max-width: 680px) {
   :root { scroll-padding-top: 1.25rem }
+  .gallery figure { flex-basis: 100% }
   body { font-size: 1.125rem }
   main { width: 90%; margin-bottom: 3rem }
   h1 { font-size: clamp(1.65rem, 7.6vw, 2.15rem); line-height: 1.15; margin-bottom: 1.2rem }
@@ -286,18 +405,17 @@ dialog button:hover { color: #ccc }
   #image-viewer .zoomed .sheet { width: max-content }
   #image-viewer .zoomed img { height: max(540px, 72dvh); width: auto }
 }
-@media (max-width: 450px) {
+@media (max-width: 470px) {
   nav { font-size: .94rem; gap: .4rem }
   nav > * { padding: 0 1.65vw }
-  #demo-heading { margin-bottom: .9rem }
-  .pair { gap: .4rem }
-  .pair figcaption { font-size: 1.1rem }
-  .pair span { font-size: .875rem }
 }
-@media (max-width: 375px) {
+@media (max-width: 425px) {
   nav { font-size: .89rem; gap: .32rem }
   nav > * { gap: .19em; padding: 0 1.25vw }
-  .pair figcaption { font-size: 1rem }
+}
+@media (max-width: 374px) {
+  nav { display: grid; grid-template-columns: repeat(2, 1fr) }
+  nav > * { justify-content: center }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Direct fragment links skip the hero without triggering its video. */

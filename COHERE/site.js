@@ -25,16 +25,17 @@ teaser.onplaying = () => teaser.classList.add('ready');
 teaser.onerror = showIllustration;
 if (reducedMotion || !teaser.canPlayType('video/mp4') || teaser.error) showIllustration();
 
-// Title, Resetter-to-Executor handoff and duration in seconds for each paced clip.
+// Title, handoff (0 for execution only) and duration in seconds.
 const tasks = {
+  bridge: ['Da Vinci bridge', 0, 109.925],
   bow: ['Bow tying', 13.875, 127.1],
   pins: ['Pushpin art', 8.0, 172.2],
   knot: ['Knot tying', 11.625, 101.925],
   tube: ['Liquid dosing', 34.225, 140.625],
   pencil: ['Pencil case', 44.075, 132.475],
-  puzzle: ['Number puzzle', 24.6, 206.8],
 
   // The expanded gallery follows this order after Highlights.
+  puzzle: ['Number puzzle', 24.6, 206.8],
   rollers: ['Basket on rollers', 73.025, 263.45],
   tray: ['Blocks on a tray', 58.95, 111.25],
   ramp: ['Cardboard ramp', 21.7, 68.6],
@@ -48,6 +49,7 @@ const tasks = {
   wipe: ['Wiping a spill', 45.375, 78.725],
 };
 const descriptions = {
+  bridge: "Robot 2 interlocks the rods to form an arch that stands on its own when both grippers let go.",
   bow: "The robot ties a bow.",
   pins: "The robot places pushpins one by one to spell “Hello World” on two foam pads.",
   knot: "The robot ties a knot.",
@@ -66,15 +68,16 @@ const descriptions = {
   basket: "Each gripper takes a handle. The arms carry the basket while keeping the mug upright.",
   wipe: "The robot wipes up the water in front of the blue bowl, then sets the cloth aside."
 };
-const highlights = ['bow', 'pins', 'knot', 'tube', 'pencil', 'puzzle'];
+const highlights = ['bridge', 'bow', 'pins', 'knot', 'tube', 'pencil'];
 
 const moreDemos = find('#more-demos');
 const demo = find('#demo').content.firstElementChild;
 function addDemo(gallery, task) {
   const [title, handoff, duration] = tasks[task];
-  const label = title + (task === 'knot' ? ', episode excerpts' : ', variable speed');
+  const label = title + (task === 'knot' || task === 'bridge' ? ', episode excerpts' : ', variable speed');
   const path = 'assets/videos/' + task + '-paced';
   const figure = demo.cloneNode(true);
+  figure.id = 'demo-' + task;
   const video = figure.querySelector('video');
   const toggle = figure.querySelector('.play');
   const track = figure.querySelector('.track');
@@ -209,6 +212,19 @@ function updateGallery() {
 }
 moreDemos.ontoggle = updateGallery;
 updateGallery();
+
+// Open the lazy gallery when a link points directly to one of its demos.
+function revealDemo() {
+  const task = location.hash.match(/^#demo-(.+)$/)?.[1];
+  if (!taskNames.includes(task)) return;
+  if (!highlights.includes(task)) {
+    moreDemos.open = true;
+    updateGallery();
+  }
+  document.getElementById('demo-' + task).scrollIntoView({ block: 'center' });
+}
+window.addEventListener('hashchange', revealDemo);
+revealDemo();
 
 // Native dialogs handle Escape, focus containment, and focus restoration.
 viewer.onclose = () => {

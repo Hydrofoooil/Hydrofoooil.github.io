@@ -155,6 +155,13 @@ nav svg { width: 1.04em; height: 1.04em }
 .paper { background: #fff2cc }
 .paper:disabled { color: #655e49; cursor: not-allowed }
 .watch, .executor { background: var(--blue) }
+.watch:disabled {
+  background: #eee;
+  border-color: #b5b5b5;
+  color: var(--muted);
+  cursor: not-allowed;
+  filter: none;
+}
 nav [href="#demos"], .resetter { background: var(--peach) }
 .cite-link, .writer, .reviewer { background: var(--green) }
 .system1 { background: #e7e6e6 }

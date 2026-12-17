@@ -2,6 +2,8 @@ const find = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const movie = find('#movie');
+const player = find('#movie video');
 const viewer = find('#image-viewer');
 const pane = find('#image-viewer > div');
 const image = find('#image-viewer img');
@@ -164,7 +166,7 @@ const timeline = find('.timeline');
 const requested = new Set();
 const visible = new Set();
 function canPlay(target) {
-  if (document.hidden) return false;
+  if (document.hidden || movie.open) return false;
   if (viewer.open) return target === fleet && viewer.contains(teaser);
   return visible.has(target) && (moreDemos.open || !moreDemos.contains(target));
 }
@@ -241,14 +243,34 @@ function revealDemo() {
 window.addEventListener('hashchange', revealDemo);
 revealDemo();
 
-// The native dialog handles Escape, focus containment, and focus restoration.
+// Native dialogs handle Escape, focus containment, and focus restoration.
+movie.onclose = () => player.pause();
 viewer.onclose = () => {
   if (viewer.contains(teaser)) fleet.append(teaser);
-  updatePlayback();
 };
-viewer.onclick = event => {
-  if (event.target === viewer) viewer.close();
-};
+for (const dialog of [movie, viewer]) {
+  dialog.addEventListener('close', updatePlayback);
+  dialog.onclick = event => {
+    if (event.target === dialog) dialog.close();
+  };
+}
+
+function bindMedia(link, open) {
+  if (!movie.showModal) return;
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    open();
+    updatePlayback();
+  };
+}
+const videoLink = find('.video-link');
+bindMedia(videoLink, () => {
+  movie.showModal();
+  if (!player.src) player.src = videoLink.href;
+  player.play().catch(() => {});
+});
 
 function setZoom(enlarged) {
   pane.classList.toggle('zoomed', enlarged);
@@ -259,18 +281,14 @@ function setZoom(enlarged) {
 }
 zoom.onclick = image.onclick = () => setZoom(!pane.classList.contains('zoomed'));
 for (const link of all('.expand')) {
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.onclick = event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
+  bindMedia(link, () => {
     const figure = link.querySelector('img');
     image.src = figure.currentSrc || figure.src;
     image.alt = figure.alt;
     if (link === fleet && !teaser.hidden) image.parentElement.append(teaser);
     viewer.showModal();
     setZoom(false);
-    updatePlayback();
-  };
+  });
 }
 
 let copyTimer;

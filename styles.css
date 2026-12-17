@@ -153,15 +153,15 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
 .publication-title:hover, .publication-title:focus-visible { text-decoration: underline; text-decoration-color: #a3b4a3; text-underline-offset: .2em; }
 .publication-links { float: right; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 14px; margin-left: 14px; padding-top: 3px; font-size: 13px; font-weight: 600; line-height: 1.5; }
 .publication-links a { white-space: nowrap; }
-.publication-authors, .publication-summary { margin: 0 0 10px; color: #3f4a43; font-size: 14px; line-height: 1.8; }
-.publication-summary { display: flow-root; margin-bottom: 0; text-align: justify; text-align-last: left; }
+.publication-authors, .publication-venue, .publication-summary { margin: 0; color: #3f4a43; font-size: 14px; line-height: 1.8; }
+.publication-summary { text-align: justify; }
 .publication-authors { font-family: "TM Termes", "Times New Roman", Times, serif; }
 .publication-authors a { color: inherit; text-decoration: underline 1px #a3b4a3; text-underline-offset: .2em; }
 .publication-authors a:hover, .publication-authors a:focus-visible { color: #1f3828; text-decoration-color: currentColor; }
 .publication-corresponding-author { white-space: nowrap; }
 .author-mark { position: relative; top: -.5em; margin-left: .08em; font-size: .72em; line-height: 0; vertical-align: baseline; }
 .publication-authors strong { color: #294032; font-weight: 600; }
-.publication-year { float: right; margin-left: 16px; padding-top: 1px; white-space: nowrap; color: #636f67; font-size: 13px; line-height: 1.8; font-variant-numeric: tabular-nums; }
+.publication-venue { clear: both; margin-block: 5px; color: #294032; font-style: italic; font-weight: 700; text-align: left; }
 .honors-list { display: grid; gap: 0; margin: 20px 0 0; padding: 0; list-style: none; }
 .honors-list li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 20px; padding: 10px 0 10px 20px; color: #3f4a43; font-size: 15px; line-height: 1.6; }
 .honors-list li::before { content: ""; position: absolute; left: 1px; top: 20px; width: 4px; height: 4px; border-radius: 50%; background: #81947c; }
@@ -177,8 +177,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   .publication > .publication-preview { float: left; width: 160px; margin: 0 22px 12px 0; }
   .publication h3 { display: block; text-align: left; }
   .publication-links { float: none; display: flex; justify-content: flex-start; margin: 6px 0 0; padding-top: 0; }
-  .publication-summary { display: block; clear: both; text-align: left; }
-  .publication-summary::after { content: ""; display: block; clear: both; }
+  .publication-summary { text-align: left; }
   .research-experience-entry { gap: 20px; }
   .publication h3 { font-size: 17px; }
   .honors-list li { font-size: 14px; }
@@ -205,7 +204,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   .experience-icon { font-size: 40px; }
   .research-experience-entry h3 { font-size: 17px; }
   .publication h3 { font-size: 16px; }
-  .publication-authors, .publication-summary { font-size: 13px; line-height: 1.7; }
+  .publication-authors, .publication-venue, .publication-summary { font-size: 13px; line-height: 1.7; }
 }
 .scroll-cue {
   position: absolute;

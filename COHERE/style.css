@@ -69,16 +69,15 @@ svg {
 main { width: 91%; max-width: 1160px; margin: 0 auto 5rem }
 
 /* Title page */
-#overview { padding-top: clamp(2rem, 6vh, 4.5rem); text-align: center }
+#overview { padding-top: .65rem; text-align: center }
 .project-logos {
-  position: absolute;
-  top: 0;
-  right: clamp(1rem, 2.2vw, 2.5rem);
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: clamp(17.75rem, 30.4vw, 25rem);
-  max-width: calc(100% - 2rem);
+  width: clamp(16.5rem, 22vw, 20rem);
+  max-width: 95%;
+  margin: 0 min(0px, 50% - 47.4vw) 1.25rem auto;
 }
 .project-logos img { height: auto }
 .project-logos::after {
@@ -154,14 +153,7 @@ nav > :hover { text-decoration: none; filter: brightness(.96) }
 nav svg { width: 1.04em; height: 1.04em }
 .paper { background: #fff2cc }
 .paper:disabled { color: #655e49; cursor: not-allowed }
-.watch, .executor { background: var(--blue) }
-.watch:disabled {
-  background: #eee;
-  border-color: #b5b5b5;
-  color: var(--muted);
-  cursor: not-allowed;
-  filter: none;
-}
+.code-link, .executor { background: var(--blue) }
 nav [href="#demos"], .resetter { background: var(--peach) }
 .cite-link, .writer, .reviewer { background: var(--green) }
 .system1 { background: #e7e6e6 }
@@ -179,6 +171,15 @@ nav [href="#demos"], .resetter { background: var(--peach) }
   opacity: 0;
 }
 #teaser.ready { opacity: 1 }
+.fleet-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: white;
+  opacity: 0;
+  pointer-events: none;
+}
+.fleet .expand:is(:hover, :focus-visible) .fleet-photo { opacity: 1 }
 .fleet figcaption {
   margin-top: 1.25rem;
   font-size: clamp(1.45rem, 2.25vw, 1.85rem);
@@ -202,7 +203,6 @@ summary:hover, details[open] summary { background: var(--blue) }
 details[open] summary svg { transform: rotate(180deg) }
 #abstract > div { margin-top: .9rem; text-align: left }
 @media (width > 960px) and (height <= 800px) {
-  #overview { padding-top: 1.5rem }
   h1 { margin-bottom: .8rem }
   nav, .fleet { margin-top: 1rem }
   .fleet figcaption { margin-top: .75rem }
@@ -367,8 +367,6 @@ dialog::backdrop { background: #111d }
 dialog form { display: flex; justify-content: flex-end; padding-bottom: 6px }
 dialog button { display: grid; place-items: center; width: 44px; height: 44px; color: white }
 dialog button:hover { color: #ccc }
-#movie { width: min(94vw, 1200px, (94dvh - 50px) * 4 / 3) }
-#movie p { background: white; padding: .75rem }
 #zoom-button[aria-pressed=true] path:last-child { display: none }
 #image-viewer > div {
   width: min(96vw, 1650px);
@@ -381,13 +379,13 @@ dialog button:hover { color: #ccc }
 #image-viewer .zoomed .sheet { width: max(1500px, 140%); max-height: none }
 #image-viewer .zoomed img { cursor: zoom-out }
 
-@media (max-width: 1600px) {
-  #overview { padding-top: clamp(3.5rem, 5.3vw, 4.25rem) }
-}
 @media (max-width: 960px) {
   .authors { font-size: 1.075rem }
   .authors span, .affiliations span { margin: 0 .2em }
   .affiliations { font-size: .97rem }
+}
+@media (max-width: 860px) {
+  .project-logos { margin: 0 auto 1rem }
 }
 @media (max-width: 820px) {
   .method-details figcaption { display: contents }
@@ -424,6 +422,7 @@ dialog button:hover { color: #ccc }
   nav > * { justify-content: center }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .fleet-photo { transition: opacity .2s ease }
   /* Direct fragment links skip the hero without triggering its video. */
   :root:focus-within { scroll-behavior: smooth }
 }

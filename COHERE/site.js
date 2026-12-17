@@ -2,8 +2,6 @@ const find = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const movie = find('#movie');
-const overview = find('#movie video');
 const viewer = find('#image-viewer');
 const pane = find('#image-viewer > div');
 const image = find('#image-viewer img');
@@ -24,6 +22,23 @@ if (poster.complete && !poster.naturalWidth) firstFrame.remove();
 teaser.onplaying = () => teaser.classList.add('ready');
 teaser.onerror = showIllustration;
 if (reducedMotion || !teaser.canPlayType('video/mp4') || teaser.error) showIllustration();
+
+// Preload for a mouse, including one connected after the page opens.
+const photo = new Image(2170, 581);
+photo.className = 'fleet-photo';
+photo.alt = 'The five dual-arm robot stations in the COHERE lab.';
+photo.fetchPriority = 'low';
+photo.onload = () => fleet.append(photo);
+function loadPhoto() {
+  if (!photo.src) photo.src = 'assets/real-robots.png';
+}
+if (matchMedia('(any-hover: hover)').matches) loadPhoto();
+fleet.onpointerenter = event => {
+  if (event.pointerType === 'mouse') loadPhoto();
+};
+fleet.onfocus = () => {
+  if (fleet.matches(':focus-visible')) loadPhoto();
+};
 
 // Title, handoff (0 for execution only) and duration in seconds.
 const tasks = {
@@ -149,7 +164,7 @@ const timeline = find('.timeline');
 const requested = new Set();
 const visible = new Set();
 function canPlay(target) {
-  if (document.hidden || movie.open) return false;
+  if (document.hidden) return false;
   if (viewer.open) return target === fleet && viewer.contains(teaser);
   return visible.has(target) && (moreDemos.open || !moreDemos.contains(target));
 }
@@ -226,24 +241,14 @@ function revealDemo() {
 window.addEventListener('hashchange', revealDemo);
 revealDemo();
 
-// Native dialogs handle Escape, focus containment, and focus restoration.
+// The native dialog handles Escape, focus containment, and focus restoration.
 viewer.onclose = () => {
   if (viewer.contains(teaser)) fleet.append(teaser);
-};
-for (const dialog of [movie, viewer]) {
-  dialog.onclick = event => {
-    if (event.target === dialog) dialog.close();
-  };
-  dialog.addEventListener('close', updatePlayback);
-}
-find('.watch').onclick = () => {
-  movie.showModal();
   updatePlayback();
-  overview.play().catch(() => {
-    if (overview.error) find('#movie p').hidden = false;
-  });
 };
-movie.onclose = () => overview.pause();
+viewer.onclick = event => {
+  if (event.target === viewer) viewer.close();
+};
 
 function setZoom(enlarged) {
   pane.classList.toggle('zoomed', enlarged);

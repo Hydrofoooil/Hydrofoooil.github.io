@@ -119,7 +119,7 @@ cd ../..
 中文默认华文中宋，内置「毛挺」两个字的字体子集，其他汉字使用电脑上的华文中宋或备用字体。字体来源、授权说明和子集生成脚本见 `assets/fonts/` 与 `scripts/build_name_fonts.py`。
 调整文字不会重新生成墨迹。保存方案及参数 JSON 都包含姓名排版；旧方案未包含排版时保留当前文字设置。
 
-姓名下方提供 Email、Google Scholar、GitHub、WeChat、CV。工作台「首页排版 → 个人链接」可编辑地址、字体、字号、颜色、间距与按钮风格。默认跟随中文名，也可以直接拖动整组链接自由摆放；链接设置随方案保存。留空的地址显示为待配置入口，微信号或二维码通过点击 WeChat 展示。
+姓名下方显示 Email、Google Scholar、GitHub、CV。微信入口暂时隐藏。要恢复显示，删除 `styles.css` 中针对 `.social-links [data-link="wechat"]` 的隐藏规则，并更新 `index.html` 的样式版本号。工作台「首页排版 → 个人链接」可编辑地址、字体、字号、颜色、间距与按钮风格。默认跟随中文名，也可以直接拖动整组链接自由摆放；链接设置随方案保存。留空的地址显示为待配置入口，微信号或二维码通过点击 WeChat 展示。
 CV 按钮在新标签页打开英文简历 `assets/CV_EN.pdf`。更新简历时，将最新编译的 PDF 替换到这个路径。
 圆角描边和悬停下划线参考并改编自 [UI Layouts Creative Buttons](https://www.ui-layouts.com/components/buttons)，使用静态 HTML/CSS，原始示例与 MIT 授权保存在 `assets/vendor/ui-layouts/`。微信二维码使用浏览器原生弹出卡片，可点空白处、关闭按钮或按 Escape 关闭。
 

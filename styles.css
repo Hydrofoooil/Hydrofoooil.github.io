@@ -444,6 +444,8 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   margin-top: 0;
   font-size: 13.5px;
 }
+/* Keep the WeChat contact configured while the homepage button is hidden. */
+.social-links [data-link="wechat"] { display: none; }
 [data-hero="photo"] .social-row { display: contents; }
 [data-hero="photo"] .social-link { padding: .62em .9em; min-height: 38px; }
 [data-hero="photo"] .social-arrow { display: none; }

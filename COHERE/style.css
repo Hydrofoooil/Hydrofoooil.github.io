@@ -152,7 +152,6 @@ nav > *, #more-demos summary { padding: 0 1rem; border: 1px solid var(--ink); bo
 nav > :hover { text-decoration: none; filter: brightness(.96) }
 nav svg { width: 1.04em; height: 1.04em }
 .paper { background: #fff2cc }
-.paper:disabled { color: #655e49; cursor: not-allowed }
 .code-link, .executor { background: var(--blue) }
 .resetter { background: var(--peach) }
 .cite-link, .writer, .reviewer { background: var(--green) }

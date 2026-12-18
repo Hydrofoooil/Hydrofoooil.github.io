@@ -131,13 +131,15 @@ CV 按钮在新标签页打开英文简历 `assets/CV_EN.pdf`。更新简历时�
 
 [Publications 结构图](publications.svg) 对应 `index.html` 中的 `#publications`。桌面端左侧为 168px 方形动态预览，右侧为论文信息，两栏垂直居中。屏宽不超过 760px 时，预览在左侧缩至 160px，标题从右侧开始绕排，摘要在图下方通栏显示。屏宽不超过 520px 时，预览缩至 104px。布局由 `styles.css` 控制。
 
-作者姓名与主页链接在各篇论文的 `.publication-authors` 中维护。带下划线的姓名在新标签页打开个人主页，未确认链接的姓名保留纯文字。通讯作者标记放在链接外。两篇论文都在作者与摘要之间用粗斜体标注 ***ICLR 2027***，单独一行，与摘要左对齐。会议信息在 `.publication-venue` 中维护，年份使用 `time` 元素。
+作者姓名与主页链接在各篇论文的 `.publication-authors` 中维护。带下划线的姓名在新标签页打开个人主页，未确认链接的姓名保留纯文字。作者标记放在链接外，`*` 表示项目负责人，`†` 表示通讯作者。`.publication-venue` 单独列出预印本或会议信息，年份使用 `time` 元素。COHERE 标注为 ***arXiv preprint, 2026***，OmniHOI 和 EgoMatrix 标注为 ***ICLR 2027***。
+
+[COHERE](https://hydrofoooil.github.io/COHERE/) 位于首项，标题和预览链接至项目页，arXiv 小标链接至[论文摘要](https://arxiv.org/abs/2612.27471)。方形预览使用单个 480 × 480 的静音循环视频 `assets/publications/cohere-teaser.mp4` 和同名 WebP 封面。视频设置 `preload="none"`，进入视口后按动效偏好播放。
 
 OmniHOI 连续横向滚动，上下对比人类示范与真机执行。EgoMatrix 每 6 秒向左滑动一格，依次展示倒杯、喷花、倾倒盘子、叠盒和刷杯。上排是人类示范，下排是同场景的合成机器人画面。两排展示同一任务，动作时序可能略有差异。
 
 EgoMatrix 素材来自[项目主页](https://spikew726.github.io/EgoMatrix/)的自采演示。按[演示目录](https://spikew726.github.io/EgoMatrix/demo-catalog.js)中 `bi4_pour_cups`、`bi9_spray_flowers`、`bi8015_move_plates`、`bi3_full_sequence`、`bi2_full_retrained` 各自的 `01_human` 和 `03_fused_same_scene` 配对，合成为 5 格并排的本地视频 `assets/publications/egomatrix-teaser.mp4` 和同名 WebP 封面。更换任务数量时需同步调整 `styles.css` 中的横滑步幅与时间。
 
-两篇论文都用两份相同的视频实现无缝循环。`assets/publications/preview.js` 同步播放进度，在预览不可见或系统要求减少动效时暂停播放。悬停和键盘聚焦只暂停横移，视频继续播放。
+OmniHOI 和 EgoMatrix 各用两份相同的视频实现无缝横移，悬停和键盘聚焦只暂停横移。`assets/publications/preview.js` 同步各组视频进度，并在预览不可见或系统要求减少动效时暂停所有对应视频。
 
 点击「应用到本地主页」同时写入姓名文字和 `assets/homepage-layout.css` / `assets/homepage-layout.json`；网页作为静态站点运行，视频与滚动动效通过本地 JavaScript 增强。
 本地预览地址为工作台同一端口下的 `/homepage/`。

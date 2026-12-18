@@ -2,8 +2,10 @@ const find = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const movie = find('#movie');
-const player = find('#movie video');
+const watch = find('.watch');
+const player = find('.film');
+const film = find('.film video');
+const back = find('.film button');
 const viewer = find('#image-viewer');
 const pane = find('#image-viewer > div');
 const image = find('#image-viewer img');
@@ -44,7 +46,8 @@ fleet.onfocus = () => {
 
 // Title, handoff (0 for execution only) and duration in seconds.
 const tasks = {
-  bridge: ['Da Vinci bridge', 0, 75.583333],
+  // For this recovery the bar marks the two roles performed by the Executor.
+  bridge: ['Da Vinci bridge', 6.733333, 132.8],
   bow: ['Bow tying', 13.875, 127.1],
   pins: ['Pushpin art', 8.0, 172.2],
   knot: ['Knot tying', 11.625, 101.925],
@@ -55,18 +58,17 @@ const tasks = {
   puzzle: ['Number puzzle', 24.6, 206.8],
   rollers: ['Basket on rollers', 73.025, 263.45],
   tray: ['Blocks on a tray', 58.95, 111.25],
-  ramp: ['Cardboard ramp', 21.7, 68.6],
+  domino: ['Mahjong double spiral', 7.025, 147.575],
   mugs: ['Mug hanging', 41.65, 110.4],
   rose: ['Rose in a vase', 32.025, 72.3],
   sweep: ['Sweeping tiles', 39.025, 99.925],
-  domino: ['Mahjong dominoes', 49.425, 89.625],
-  tower: ['Mahjong tower', 22.75, 88.85],
+  ramp: ['Cardboard ramp', 21.7, 68.6],
   cantilever: ['Tile cantilever', 6.975, 36.025],
   basket: ['Bimanual transfer', 18.0, 36.425],
   wipe: ['Wiping a spill', 45.375, 78.725],
 };
 const descriptions = {
-  bridge: "Robot 2 interlocks the rods to form an arch that stands on its own when both grippers let go.",
+  bridge: "Robot 2’s Executor handles both roles here. It sorts the scattered rods, then rebuilds an arch that stands on its own.",
   bow: "The robot ties a bow.",
   pins: "The robot places pushpins one by one to spell “Hello World” on two foam pads.",
   knot: "The robot ties a knot.",
@@ -79,8 +81,7 @@ const descriptions = {
   mugs: "The robot hooks four mugs onto separate pegs, including two at the back of the rack.",
   rose: "The robot guides a long rose stem into a narrow vase without tipping it over.",
   sweep: "The robot sweeps mahjong tiles into a dustpan, then tips them into the bowl.",
-  domino: "The robot lines up three mahjong tiles like dominoes, then tips the first to topple the row.",
-  tower: "The robot balances six mahjong tiles in a single stack, then lets go.",
+  domino: "The robot sets up 55 mahjong tiles in a double spiral. When it nudges the first tile, the rest stay upright.",
   cantilever: "The robot staggers three tiles to form an overhang, then knocks the stack down.",
   basket: "Each gripper takes a handle. The arms carry the basket while keeping the mug upright.",
   wipe: "The robot wipes up the water in front of the blue bowl, then sets the cloth aside."
@@ -91,7 +92,7 @@ const moreDemos = find('#more-demos');
 const demo = find('#demo').content.firstElementChild;
 function addDemo(gallery, task) {
   const [title, handoff, duration] = tasks[task];
-  const label = title + (task === 'knot' ? ', episode excerpts' : ', variable speed');
+  const label = title + (task === 'knot' || task === 'bridge' ? ', episode excerpts' : ', variable speed');
   const path = 'assets/videos/' + task + '-paced';
   const figure = demo.cloneNode(true);
   figure.id = 'demo-' + task;
@@ -106,8 +107,9 @@ function addDemo(gallery, task) {
   description.textContent = descriptions[task];
   video.setAttribute('aria-describedby', description.id);
 
-  video.poster = path + '.jpg?v=' + duration;
-  video.src = path + '.mp4?v=2-' + duration;
+  const version = '?v=5-' + duration;
+  video.poster = path + '.jpg' + version;
+  video.src = path + '.mp4' + version;
   video.setAttribute('aria-label', label);
   const split = handoff / duration;
   track.style.setProperty('--handoff', split);
@@ -124,6 +126,7 @@ function addDemo(gallery, task) {
   video.onplay = video.onpause = showPlayback;
   toggle.onclick = video.onclick = () => {
     if (video.paused) {
+      film.pause();
       requested.add(video);
       playIfRequested(video);
     } else {
@@ -166,7 +169,7 @@ const timeline = find('.timeline');
 const requested = new Set();
 const visible = new Set();
 function canPlay(target) {
-  if (document.hidden || movie.open) return false;
+  if (document.hidden || !film.paused) return false;
   if (viewer.open) return target === fleet && viewer.contains(teaser);
   return visible.has(target) && (moreDemos.open || !moreDemos.contains(target));
 }
@@ -182,6 +185,7 @@ function distanceToCenter(video) {
 
 let batchTimer;
 function updatePlayback() {
+  if (viewer.open) film.pause();
   timeline.classList.toggle('playing', canPlay(timeline));
   if (!teaser.hidden && canPlay(fleet)) {
     if (teaser.paused) teaser.play().catch(error => {
@@ -205,13 +209,41 @@ function updatePlayback() {
 const observer = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (entry.isIntersecting) visible.add(entry.target);
-    else visible.delete(entry.target);
+    else {
+      if (entry.target === film && visible.has(film)) film.pause();
+      visible.delete(entry.target);
+    }
   }
   updatePlayback();
 });
 observer.observe(fleet);
 observer.observe(timeline);
+observer.observe(film);
 document.addEventListener('visibilitychange', updatePlayback);
+
+watch.onclick = event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  fleet.hidden = watch.hidden = true;
+  player.hidden = false;
+  if (!film.src) film.src = watch.href;
+  film.play().catch(() => {});
+  film.focus({ preventScroll: true });
+  const { top, bottom } = player.getBoundingClientRect();
+  if (top < 0 || bottom > innerHeight) {
+    player.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'instant' : 'smooth' });
+  }
+};
+back.onclick = () => {
+  film.pause();
+  player.hidden = true;
+  fleet.hidden = watch.hidden = false;
+  watch.focus();
+};
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !player.hidden && !viewer.open && !document.fullscreenElement) back.click();
+});
+film.onplay = film.onpause = updatePlayback;
 
 const featured = find('#highlights');
 const remaining = find('#more-demos .gallery');
@@ -243,34 +275,14 @@ function revealDemo() {
 window.addEventListener('hashchange', revealDemo);
 revealDemo();
 
-// Native dialogs handle Escape, focus containment, and focus restoration.
-movie.onclose = () => player.pause();
+// The native dialog handles Escape, focus containment, and focus restoration.
 viewer.onclose = () => {
   if (viewer.contains(teaser)) fleet.append(teaser);
+  updatePlayback();
 };
-for (const dialog of [movie, viewer]) {
-  dialog.addEventListener('close', updatePlayback);
-  dialog.onclick = event => {
-    if (event.target === dialog) dialog.close();
-  };
-}
-
-function bindMedia(link, open) {
-  if (!movie.showModal) return;
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.onclick = event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    open();
-    updatePlayback();
-  };
-}
-const videoLink = find('.video-link');
-bindMedia(videoLink, () => {
-  movie.showModal();
-  if (!player.src) player.src = videoLink.href;
-  player.play().catch(() => {});
-});
+viewer.onclick = event => {
+  if (event.target === viewer) viewer.close();
+};
 
 function setZoom(enlarged) {
   pane.classList.toggle('zoomed', enlarged);
@@ -281,14 +293,18 @@ function setZoom(enlarged) {
 }
 zoom.onclick = image.onclick = () => setZoom(!pane.classList.contains('zoomed'));
 for (const link of all('.expand')) {
-  bindMedia(link, () => {
+  link.setAttribute('aria-haspopup', 'dialog');
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     const figure = link.querySelector('img');
     image.src = figure.currentSrc || figure.src;
     image.alt = figure.alt;
     if (link === fleet && !teaser.hidden) image.parentElement.append(teaser);
     viewer.showModal();
     setZoom(false);
-  });
+    updatePlayback();
+  };
 }
 
 let copyTimer;

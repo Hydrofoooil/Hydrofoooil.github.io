@@ -149,8 +149,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   80%, 96% { transform: translateX(-40%); }
   100% { transform: translateX(-50%); }
 }
-.publication-title { color: #294032; text-decoration: none; }
-.publication-title:hover, .publication-title:focus-visible { text-decoration: underline; text-decoration-color: #a3b4a3; text-underline-offset: .2em; }
+.publication-title { color: #294032; }
 .publication-links { float: right; display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 14px; margin-left: 14px; padding-top: 3px; font-size: 13px; font-weight: 600; line-height: 1.5; }
 .publication-links a { white-space: nowrap; }
 .publication-authors, .publication-venue, .publication-summary { margin: 0; color: #3f4a43; font-size: 14px; line-height: 1.8; }

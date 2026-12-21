@@ -1,0 +1,52 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  .timeline { position: relative }
+  .timeline.playing svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    stroke-width: 18;
+    --pace: 14s linear infinite;
+  }
+
+  /* x = 590..3690 spans 90% of the cycle. Episodes change at x = 1384 and 2784. */
+  #runtime-bars {
+    mask: linear-gradient(90deg, #0005 42%, black 47% 50%, transparent 50%) 0 0 / 200% 100% no-repeat view-box;
+    animation: elapsed var(--pace);
+  }
+  .timeline .clock {
+    stroke: #202f42;
+    stroke-width: 42;
+    animation: follow var(--pace);
+  }
+  .timeline .retry { animation-name: follow, retry-end }
+  .timeline .failure {
+    stroke: #cd4219;
+    stroke-width: 26;
+    animation: failed var(--pace);
+  }
+
+  @keyframes elapsed {
+    0% { mask-position: 84.212% 0 }
+    90%, 100% { mask-position: 1.258% 0 }
+    0%, 94% { opacity: 1 }
+    99%, 100% { opacity: 0 }
+  }
+  @keyframes follow {
+    0% { transform: translateX(0) }
+    90%, 100% { transform: translateX(82.954%) }
+    0%, 93% { opacity: 1 }
+    97%, 100% { opacity: 0 }
+  }
+  @keyframes retry-end {
+    0%, 73% { opacity: 1 }
+    74.9%, 100% { opacity: 0 }
+  }
+  /* The failed action ends at x = 1758, the hold at x = 2604. */
+  @keyframes failed {
+    0%, 33%, 58.47%, 100% { opacity: 0 }
+    33.91%, 56% { opacity: 1 }
+  }
+}

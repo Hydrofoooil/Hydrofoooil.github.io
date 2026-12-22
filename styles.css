@@ -201,6 +201,7 @@ html.has-hero-scene { height: 100%; overflow: hidden; overscroll-behavior: none;
   .hero .social-arrow { display: none; }
 }
 @media (max-width: 520px) {
+  .publication-links { column-gap: 6px; }
   .publication > .publication-preview { width: 104px; margin-right: 16px; }
   .publication-video-label { --inset: 3px; padding: 1px 3px; font-size: 9px; line-height: 1.2; }
   .research-experience-entry { grid-template-columns: 64px minmax(0, 1fr); align-items: start; gap: 16px; }

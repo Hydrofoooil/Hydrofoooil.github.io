@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 256" role="img" aria-labelledby="title desc">
   <title id="title">Publications 组件结构</title>
-  <desc id="desc">COHERE 方形视频依次展示搭桥、蝴蝶结、配液、装笔和图钉拼字。OmniHOI 和 EgoMatrix 使用双视频横移。styles.css 控制布局，preview.js 按可见性及动效偏好控制播放。</desc>
+  <desc id="desc">COHERE 方形视频依次展示搭桥、蝴蝶结、配液、装笔和图钉拼字。OmniHOI 和 EgoMatrix 使用双视频横移。COHERE 和 OmniHOI 提供 Code 链接。styles.css 控制布局，preview.js 按可见性及动效偏好控制播放。</desc>
   <rect width="720" height="256" rx="12" fill="#fafbf8"/>
   <g font-family="system-ui, sans-serif" fill="#294032" font-size="15">
     <text x="24" y="34" font-weight="bold">index.html　/　#publications　/　article.publication</text>
@@ -11,7 +11,7 @@
       <text x="336" y="86">.publication-details</text>
     </g>
     <text x="44" y="116">COHERE 五段循环，另两项横移</text>
-    <text x="336" y="116">标题、链接（含 OmniHOI 代码）、作者、发表信息、摘要</text>
+    <text x="336" y="116">标题、作者、发表信息、摘要及项目页、arXiv、Code 链接</text>
     <text x="24" y="174">styles.css　左图右文，COHERE 原位播放，OmniHOI 连续滚动，EgoMatrix 逐项横滑</text>
     <text x="24" y="202">assets/publications/preview.js　同步视频，按可见性和动效偏好控制播放</text>
     <text x="24" y="230">CV　研究经历与导师、论文及项目链接 · 本地 XeLaTeX 源稿 → assets/CV_EN.pdf</text>

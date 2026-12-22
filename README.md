@@ -133,7 +133,7 @@ CV 按钮在新标签页打开[一页英文简历](assets/CV_EN.pdf)。本地源
 
 作者姓名与主页链接在各篇论文的 `.publication-authors` 中维护。带下划线的姓名在新标签页打开个人主页，未确认链接的姓名保留纯文字。作者标记放在链接外，`*` 表示项目负责人，`†` 表示通讯作者。`.publication-venue` 单独列出预印本或会议信息，年份使用 `time` 元素。COHERE 标注为 ***arXiv preprint, 2026***，OmniHOI 和 EgoMatrix 标注为 ***ICLR 2027***。
 
-各篇论文标题均为纯文本。点击预览或 Project page 可进入项目页，点击 arXiv 可查看论文摘要。OmniHOI 的 [Code](https://github.com/Hydrofoooil/OmniHOI-Physics) 链接指向 GitHub 仓库。
+各篇论文标题均为纯文本。点击预览或 Project page 可进入项目页，点击 arXiv 可查看论文摘要。[COHERE](https://github.com/PhysicalRSI/COHERE) 和 [OmniHOI](https://github.com/Hydrofoooil/OmniHOI-Physics) 的 Code 链接分别指向各自的 GitHub 仓库。
 
 [COHERE](https://hydrofoooil.github.io/COHERE/) 位于首项，链接至[论文摘要](https://arxiv.org/abs/2612.27471)。方形预览使用单个 480 × 480 的静音循环视频 `assets/publications/cohere-teaser.mp4` 和同名 WebP 封面。全片 46.2 秒，24 fps。原有搭桥和蝴蝶结片段保留前 448 帧，后续依次展示配液（18.67 秒）、装笔和拉上笔袋（27.58 秒）、图钉拼字（37.42 秒）。视频设置 `preload="none"`，进入视口后按动效偏好播放。
 

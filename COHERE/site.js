@@ -63,7 +63,7 @@ const tasks = {
   rose: ['Rose in a vase', 32.025, 72.3],
   sweep: ['Sweeping tiles', 39.025, 99.925],
   ramp: ['Cardboard ramp', 21.7, 68.6],
-  cantilever: ['Tile cantilever', 6.975, 36.025],
+  snowflake: ['Mahjong snowflake', 11.225, 119.85],
   basket: ['Bimanual transfer', 18.0, 36.425],
   wipe: ['Wiping a spill', 45.375, 78.725],
 };
@@ -82,7 +82,7 @@ const descriptions = {
   rose: "The robot guides a long rose stem into a narrow vase without tipping it over.",
   sweep: "The robot sweeps mahjong tiles into a dustpan, then tips them into the bowl.",
   domino: "The robot sets up 55 mahjong tiles in a double spiral. When it nudges the first tile, the rest stay upright.",
-  cantilever: "The robot staggers three tiles to form an overhang, then knocks the stack down.",
+  snowflake: "Three pushes at the center topple 28 of 48 tiles. In a follow-up episode, the robot knocks down the rest.",
   basket: "Each gripper takes a handle. The arms carry the basket while keeping the mug upright.",
   wipe: "The robot wipes up the water in front of the blue bowl, then sets the cloth aside."
 };

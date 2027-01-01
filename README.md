@@ -137,7 +137,9 @@ CV 按钮在新标签页打开[一页英文简历](assets/CV_EN.pdf)。本地源
 
 [COHERE](https://hydrofoooil.github.io/COHERE/) 位于首项，链接至[论文摘要](https://arxiv.org/abs/2612.27471)。方形预览使用单个 480 × 480 的静音循环视频 `assets/publications/cohere-teaser.mp4` 和同名 WebP 封面。全片 46.2 秒，24 fps。原有搭桥和蝴蝶结片段保留前 448 帧，后续依次展示配液（18.67 秒）、装笔和拉上笔袋（27.58 秒）、图钉拼字（37.42 秒）。视频设置 `preload="none"`，进入视口后按动效偏好播放。
 
-OmniHOI 连续横向滚动，上下对比人类示范与真机执行。EgoMatrix 每 6 秒向左滑动一格，依次展示倒杯、喷花、倾倒盘子、叠盒和刷杯。上排是人类示范，下排是同场景的合成机器人画面。两排展示同一任务，动作时序可能略有差异。
+[OmniHOI 项目页](OmniHOI/index.html) 在 arXiv、Code 和 BibTeX 三个按钮上方标注 *ICLR 2027*。
+
+个人主页的 OmniHOI 连续横向滚动，上下对比人类示范与真机执行。EgoMatrix 每 6 秒向左滑动一格，依次展示倒杯、喷花、倾倒盘子、叠盒和刷杯。上排是人类示范，下排是同场景的合成机器人画面。两排展示同一任务，动作时序可能略有差异。
 
 EgoMatrix 素材来自[项目主页](https://spikew726.github.io/EgoMatrix/)的自采演示。按[演示目录](https://spikew726.github.io/EgoMatrix/demo-catalog.js)中 `bi4_pour_cups`、`bi9_spray_flowers`、`bi8015_move_plates`、`bi3_full_sequence`、`bi2_full_retrained` 各自的 `01_human` 和 `03_fused_same_scene` 配对，合成为 5 格并排的本地视频 `assets/publications/egomatrix-teaser.mp4` 和同名 WebP 封面。更换任务数量时需同步调整 `styles.css` 中的横滑步幅与时间。
 
